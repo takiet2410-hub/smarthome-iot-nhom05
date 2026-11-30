@@ -1,13 +1,65 @@
 {
   "version": 1,
-  "author": "Nhom 05 - Kiet",
+  "author": "Anonymous maker",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} }
+    { "type": "wokwi-breadboard-half", "id": "bb2", "top": -147, "left": -314, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -163.2, "left": 81.64, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 89.1, "left": -415.4, "attrs": {} },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -402.64,
+      "left": 17.95,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -60.4,
+      "left": -525.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -5.65,
+      "left": -144,
+      "attrs": { "value": "2000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -34.45,
+      "left": -201.6,
+      "attrs": { "value": "1000" }
+    }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
-    [ "esp:RX", "$serialMonitor:TX", "", [] ]
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "bb2:bp.25", "red", [ "h0" ] ],
+    [ "esp:GND.1", "bb2:bn.25", "blue", [ "h-47.85", "v58.9" ] ],
+    [ "gas1:VCC", "bb2:bp.24", "red", [ "h0" ] ],
+    [ "gas1:GND", "bb2:bn.23", "blue", [ "h0" ] ],
+    [ "servo1:V+", "bb2:bp.1", "red", [ "h19.2", "v39.2" ] ],
+    [ "servo1:GND", "bb2:bn.1", "blue", [ "h9.6", "v39.7" ] ],
+    [ "servo1:PWM", "esp:13", "gold", [ "h19.2", "v-153.8", "h384", "v163.2", "h38.25" ] ],
+    [ "rfid1:3.3V", "esp:3V3", "red", [ "v28.8", "h-76.95" ] ],
+    [ "rfid1:GND", "bb2:bn.22", "blue", [ "v19.2", "h96", "v297.6", "h-280" ] ],
+    [ "rfid1:SDA", "esp:5", "gold", [ "v38.4", "h105.6", "v134.4" ] ],
+    [ "rfid1:SCK", "esp:18", "green", [ "v48", "h115.2", "v115.2" ] ],
+    [ "rfid1:MOSI", "esp:23", "white", [ "v0" ] ],
+    [ "rfid1:MISO", "esp:19", "violet", [ "v0" ] ],
+    [ "rfid1:RST", "esp:16", "gray", [ "v0" ] ],
+    [ "r2:1", "bb2:10b.f", "", [ "$bb" ] ],
+    [ "r2:2", "bb2:16b.f", "", [ "$bb" ] ],
+    [ "r1:1", "bb2:16b.i", "", [ "$bb" ] ],
+    [ "r1:2", "bb2:22b.i", "", [ "$bb" ] ],
+    [ "bb2:22b.j", "bb2:bn.18", "green", [ "v0" ] ],
+    [ "gas1:AOUT", "esp:34", "gold", [ "h220.8", "v-201.6" ] ]
   ],
   "dependencies": {}
 }
