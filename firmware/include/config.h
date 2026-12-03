@@ -23,7 +23,8 @@
 // ==========================================
 #define TOPIC_SENSOR_DHT22     "nhom05/home/sensor/dht22"
 #define TOPIC_SENSOR_GAS       "nhom05/home/sensor/gas"
-#define TOPIC_SENSOR_PIR       "nhom05/home/sensor/pir"
+#define TOPIC_SENSOR_PIR_STATE       "nhom05/home/sensor/pir/state"
+#define TOPIC_SENSOR_PIR_CMD       "nhom05/home/sensor/pir/cmd"
 
 #define TOPIC_LIGHT_CMD        "nhom05/home/light/cmd"
 #define TOPIC_LIGHT_STATE      "nhom05/home/light/state"
@@ -38,3 +39,7 @@
 // Thông điệp trạng thái hệ thống LWT
 #define LWT_PAYLOAD_ONLINE     "online"
 #define LWT_PAYLOAD_OFFLINE    "offline"
+
+#define TOPIC_PREFIX        "nhom05/"
+#define MQTT_CLIENT_PREFIX  "esp32-nhom05-"
+#define TOPIC_STATUS        TOPIC_PREFIX "home/status"

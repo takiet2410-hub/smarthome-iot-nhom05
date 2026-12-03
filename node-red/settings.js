@@ -20,6 +20,23 @@
  *
  **/
 
+const path = require('path');
+const fs = require('fs');
+
+// Lùi 1 cấp từ thư mục node-red ra gốc repo, sau đó trỏ vào firmware/include/.env
+const envPath = path.join(__dirname, '..', 'firmware', 'include', '.env');
+
+if (fs.existsSync(envPath)) {
+    fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach(line => {
+        const match = line.match(/^\s*([\w.-]+)\s*=\s*(.*)?\s*$/);
+        if (match && !match[1].startsWith('#')) {
+            process.env[match[1]] = (match[2] || '').replace(/^['"]|['"]$/g, '').trim();
+        }
+    });
+} else {
+    console.warn('[WARN] Khong tim thay file .env tai:', envPath);
+}
+
 module.exports = {
 
 /*******************************************************************************
