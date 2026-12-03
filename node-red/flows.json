@@ -108,7 +108,7 @@
             }
         ],
         "tabs": [],
-        "order": 2,
+        "order": 1,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -145,7 +145,7 @@
             }
         ],
         "tabs": [],
-        "order": 3,
+        "order": 2,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -182,7 +182,7 @@
             }
         ],
         "tabs": [],
-        "order": 4,
+        "order": 3,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -219,7 +219,7 @@
             }
         ],
         "tabs": [],
-        "order": 5,
+        "order": 4,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -256,7 +256,7 @@
             }
         ],
         "tabs": [],
-        "order": 6,
+        "order": 5,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -453,11 +453,63 @@
         "sessionExpiry": ""
     },
     {
+        "id": "ed074a8b20b720be",
+        "type": "mqtt-broker",
+        "name": "EMQX Cloud",
+        "broker": "hbf28821.ala.asia-southeast1.emqxsl.com",
+        "port": "8883",
+        "tls": "211eae764a4fa330",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "211eae764a4fa330",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": false,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
         "id": "9bc2e613ec877345",
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 3,
+        "order": 4,
         "width": "4",
         "height": "1",
         "name": "nhiet-do",
@@ -481,7 +533,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 2,
+        "order": 3,
         "width": "4",
         "height": "1",
         "name": "do-am",
@@ -506,8 +558,8 @@
         "z": "fb7c89d7f2eeb81a",
         "name": "gas-gauge",
         "group": "c03493622cc9de13",
-        "order": 1,
-        "value": "payload",
+        "order": 2,
+        "value": "payload.gas",
         "valueType": "msg",
         "width": "4",
         "height": "4",
@@ -528,7 +580,7 @@
                 "textType": "label"
             },
             {
-                "from": "40",
+                "from": "65",
                 "color": "#ffc800",
                 "text": "",
                 "textType": "label"
@@ -548,8 +600,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 310,
-        "y": 300,
+        "x": 1230,
+        "y": 1000,
         "wires": [
             []
         ]
@@ -1137,51 +1189,23 @@
         ]
     },
     {
-        "id": "b843ebfa419cee32",
-        "type": "inject",
-        "z": "fb7c89d7f2eeb81a",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "1",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 90,
-        "y": 300,
-        "wires": [
-            [
-                "e88e7b848aac1fd8"
-            ]
-        ]
-    },
-    {
         "id": "e88e7b848aac1fd8",
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
-        "name": "function 7",
-        "func": "let randNum = Math.floor(Math.random()*100);\nmsg.payload = randNum;\nreturn msg;",
+        "name": "KiemTraNguongGas",
+        "func": "let gas = msg.payload.gas;\nlet isAlarm = context.get(\"isAlarm\") || false;\n\nif (!isAlarm && gas > 70)\n{\n    isAlarm = true;\n} else if (isAlarm && gas <= 65) {\n    isAlarm = false;\n}\n\ncontext.set(\"isAlarm\", isAlarm);\n\nif (isAlarm){\n    msg.payload = \"BÁO ĐỘNG: Rò rỉ khí gas !!!\";\n    msg.color = \"red\";\n} \nelse {\n    msg.payload = \"AN TOÀN\";\n    msg.color = \"green\";\n}\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 240,
-        "y": 360,
+        "x": 1040,
+        "y": 1080,
         "wires": [
             [
-                "eaab58651d561a36"
+                "eaab58651d561a36",
+                "08084c073e6eeecb"
             ]
         ]
     },
@@ -1384,7 +1408,7 @@
         "name": "dk-PIR",
         "label": "PIR",
         "group": "f47ca29f1f744021",
-        "order": 1,
+        "order": 2,
         "width": "6",
         "height": "1",
         "passthru": false,
@@ -1460,6 +1484,70 @@
         "statusType": "auto",
         "x": 1180,
         "y": 720,
+        "wires": []
+    },
+    {
+        "id": "4fb3260e35ec5884",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "topic": "nhom05/home/sensor/gas",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "ed074a8b20b720be",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 710,
+        "y": 1060,
+        "wires": [
+            [
+                "eb993d0dddfd1b6e",
+                "eaab58651d561a36",
+                "e88e7b848aac1fd8"
+            ]
+        ]
+    },
+    {
+        "id": "eb993d0dddfd1b6e",
+        "type": "debug",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 970,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "08084c073e6eeecb",
+        "type": "ui-text",
+        "z": "fb7c89d7f2eeb81a",
+        "group": "c03493622cc9de13",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "trangthaigastext",
+        "label": "Trạng thái:",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": true,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1240,
+        "y": 1120,
         "wires": []
     }
 ]
