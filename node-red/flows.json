@@ -145,7 +145,7 @@
             }
         ],
         "tabs": [],
-        "order": 1,
+        "order": 2,
         "className": "",
         "visible": true,
         "disabled": "false"
@@ -532,7 +532,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 4,
+        "order": 3,
         "width": "4",
         "height": "1",
         "name": "nhiet-do",
@@ -556,7 +556,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 3,
+        "order": 2,
         "width": "4",
         "height": "1",
         "name": "do-am",
@@ -581,7 +581,7 @@
         "z": "fb7c89d7f2eeb81a",
         "name": "gas-gauge",
         "group": "c03493622cc9de13",
-        "order": 2,
+        "order": 1,
         "value": "payload.gas",
         "valueType": "msg",
         "width": "4",
@@ -623,8 +623,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 1230,
-        "y": 1000,
+        "x": 1150,
+        "y": 1040,
         "wires": [
             []
         ]
@@ -1228,8 +1228,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1040,
-        "y": 1080,
+        "x": 900,
+        "y": 1060,
         "wires": [
             [
                 "eaab58651d561a36"
@@ -1624,8 +1624,8 @@
         "inputs": 0,
         "handleallupdates": false,
         "handleprocessupdates": false,
-        "x": 1290,
-        "y": 1000,
+        "x": 1410,
+        "y": 1020,
         "wires": [
             [
                 "2efbc20811df373f"
@@ -1638,7 +1638,7 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "function 4",
-        "func": "const now = Date.now();\nconst lastAlert = context.get(\"lastTelegramAlert\") || 0;\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\nlet alertText = \"\";\nconst raw = String(msg.payload).trim();\n\nif (raw === \"MOTION_DETECTED\") {\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} else if (typeof msg.payload === \"object\" && msg.payload.gas > 70) {\n    alertText = `🔥 CẢNH BÁO KHÍ GAS!\\nNồng độ vượt ngưỡng an toàn: ${msg.payload.gas}%.`;\n} else {\n    return null;\n}\n\n// Kiểm tra cooldown 30s\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(\"lastTelegramAlert\", now);\n\nmsg.payload = {\n    chatId: 9019420954,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
+        "func": "const chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst now = Date.now();\nconst lastAlert = context.get(\"lastTelegramAlert\") || 0;\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\nlet alertText = \"\";\nconst raw = String(msg.payload).trim();\n\nif (raw === \"MOTION_DETECTED\") {\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} else if (typeof msg.payload === \"object\" && msg.payload.gas > 70) {\n    alertText = `🔥 CẢNH BÁO KHÍ GAS!\\nNồng độ vượt ngưỡng an toàn: ${msg.payload.gas}%.`;\n} else {\n    return null;\n}\n\n// Kiểm tra cooldown 30s\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(\"lastTelegramAlert\", now);\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1674,8 +1674,8 @@
         "topic": "",
         "payload": "MOTION_DETECTED",
         "payloadType": "str",
-        "x": 1020,
-        "y": 1020,
+        "x": 760,
+        "y": 960,
         "wires": [
             [
                 "59f2b94046716301"

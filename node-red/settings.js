@@ -23,8 +23,9 @@
 const path = require('path');
 const fs = require('fs');
 
-// Lùi 1 cấp từ thư mục node-red ra gốc repo, sau đó trỏ vào firmware/include/.env
-const envPath = path.join(__dirname, '..', 'firmware', 'include', '.env');
+
+// Lùi 1 cấp từ thư mục node-red ra gốc repo, sau đó trỏ vào .env
+const envPath = path.join(__dirname, '..', '.env');
 
 if (fs.existsSync(envPath)) {
     fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach(line => {
