@@ -15,6 +15,8 @@ void setup() {
   // rfidServoSetup();
   pirSetup();
   relayLightSetup();
+  mq2Setup();             // 2) roi den tung module (phan cua Kiet)
+  rfidServoSetup();
   // dht22Setup();
   // relaySetup();
 }
@@ -26,6 +28,8 @@ void loop() {
   // rfidServoLoop();
   pirLoop();
   relayLightLoop();
+  mq2Loop();
+  rfidServoLoop();
   // dht22Loop();
   // relayLoop();
 }
