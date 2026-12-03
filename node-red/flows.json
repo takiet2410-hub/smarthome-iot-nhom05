@@ -108,7 +108,7 @@
             }
         ],
         "tabs": [],
-        "order": 1,
+        "order": 2,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -145,7 +145,7 @@
             }
         ],
         "tabs": [],
-        "order": 2,
+        "order": 1,
         "className": "",
         "visible": true,
         "disabled": "false"
@@ -496,12 +496,32 @@
         "tab": ""
     },
     {
+        "id": "28c0bb4439af58a2",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": false,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
         "id": "013280399ccca086",
         "type": "mqtt-broker",
         "name": "",
         "broker": "hbf28821.ala.asia-southeast1.emqxsl.com",
         "port": "8883",
-        "tls": "",
+        "tls": "28c0bb4439af58a2",
         "clientid": "",
         "autoConnect": true,
         "usetls": true,
@@ -532,7 +552,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 3,
+        "order": 4,
         "width": "4",
         "height": "1",
         "name": "nhiet-do",
@@ -556,7 +576,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 2,
+        "order": 3,
         "width": "4",
         "height": "1",
         "name": "do-am",
@@ -581,7 +601,7 @@
         "z": "fb7c89d7f2eeb81a",
         "name": "gas-gauge",
         "group": "c03493622cc9de13",
-        "order": 1,
+        "order": 2,
         "value": "payload.gas",
         "valueType": "msg",
         "width": "4",
@@ -623,8 +643,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 1150,
-        "y": 1040,
+        "x": 1430,
+        "y": 1660,
         "wires": [
             []
         ]
@@ -1221,18 +1241,19 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "KiemTraNguongGas",
-        "func": "let gas = msg.payload.gas;\nlet isAlarm = context.get(\"isAlarm\") || false;\n\nif (!isAlarm && gas > 70)\n{\n    isAlarm = true;\n} else if (isAlarm && gas <= 65) {\n    isAlarm = false;\n}\n\ncontext.set(\"isAlarm\", isAlarm);\n\nif (isAlarm){\n    msg.payload = \"BÁO ĐỘNG: Rò rỉ khí gas !!!\";\n    msg.color = \"red\";\n} \nelse {\n    msg.payload = \"AN TOÀN\";\n    msg.color = \"green\";\n}\n\nreturn msg;",
+        "func": "let gas = msg.payload.gas;\nlet isAlarm = context.get(\"isAlarm\") || false;\n\nif (!isAlarm && gas > 70)\n{\n    isAlarm = true;\n} else if (isAlarm && gas <= 65) {\n    isAlarm = false;\n}\n\ncontext.set(\"isAlarm\", isAlarm);\n\nif (isAlarm){\n    msg.payload = \"Rò rỉ khí gas !!!\";\n    msg.color = \"red\";\n} \nelse {\n    msg.payload = \"AN TOÀN\";\n    msg.color = \"green\";\n}\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 900,
-        "y": 1060,
+        "x": 1200,
+        "y": 1720,
         "wires": [
             [
-                "eaab58651d561a36"
+                "eaab58651d561a36",
+                "921c5cfa8abd8ee0"
             ]
         ]
     },
@@ -1624,8 +1645,8 @@
         "inputs": 0,
         "handleallupdates": false,
         "handleprocessupdates": false,
-        "x": 1410,
-        "y": 1020,
+        "x": 1290,
+        "y": 1000,
         "wires": [
             [
                 "2efbc20811df373f"
@@ -1638,7 +1659,7 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "function 4",
-        "func": "const chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst now = Date.now();\nconst lastAlert = context.get(\"lastTelegramAlert\") || 0;\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\nlet alertText = \"\";\nconst raw = String(msg.payload).trim();\n\nif (raw === \"MOTION_DETECTED\") {\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} else if (typeof msg.payload === \"object\" && msg.payload.gas > 70) {\n    alertText = `🔥 CẢNH BÁO KHÍ GAS!\\nNồng độ vượt ngưỡng an toàn: ${msg.payload.gas}%.`;\n} else {\n    return null;\n}\n\n// Kiểm tra cooldown 30s\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(\"lastTelegramAlert\", now);\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
+        "func": "const now = Date.now();\nconst lastAlert = context.get(\"lastTelegramAlert\") || 0;\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\nlet alertText = \"\";\nconst raw = String(msg.payload).trim();\n\nif (raw === \"MOTION_DETECTED\") {\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} else if (typeof msg.payload === \"object\" && msg.payload.gas > 70) {\n    alertText = `🔥 CẢNH BÁO KHÍ GAS!\\nNồng độ vượt ngưỡng an toàn: ${msg.payload.gas}%.`;\n} else {\n    return null;\n}\n\n// Kiểm tra cooldown 30s\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(\"lastTelegramAlert\", now);\n\nmsg.payload = {\n    chatId: 9019420954,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1674,8 +1695,8 @@
         "topic": "",
         "payload": "MOTION_DETECTED",
         "payloadType": "str",
-        "x": 760,
-        "y": 960,
+        "x": 1020,
+        "y": 1020,
         "wires": [
             [
                 "59f2b94046716301"
@@ -2004,5 +2025,68 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "18f17204686db730",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "nhom05/home/sensor/gas",
+        "topic": "nhom05/home/sensor/gas",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "013280399ccca086",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 910,
+        "y": 1680,
+        "wires": [
+            [
+                "1fe8715994883a6d",
+                "eaab58651d561a36",
+                "e88e7b848aac1fd8"
+            ]
+        ]
+    },
+    {
+        "id": "1fe8715994883a6d",
+        "type": "debug",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1140,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "921c5cfa8abd8ee0",
+        "type": "ui-text",
+        "z": "fb7c89d7f2eeb81a",
+        "group": "c03493622cc9de13",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1460,
+        "y": 1780,
+        "wires": []
     }
 ]
