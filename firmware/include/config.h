@@ -23,7 +23,8 @@
 // ==========================================
 #define TOPIC_SENSOR_DHT22     "nhom05/home/sensor/dht22"
 #define TOPIC_SENSOR_GAS       "nhom05/home/sensor/gas"
-#define TOPIC_SENSOR_PIR       "nhom05/home/sensor/pir"
+#define TOPIC_SENSOR_PIR_STATE       "nhom05/home/sensor/pir/state"
+#define TOPIC_SENSOR_PIR_CMD       "nhom05/home/sensor/pir/cmd"
 
 #define TOPIC_LIGHT_CMD        "nhom05/home/light/cmd"
 #define TOPIC_LIGHT_STATE      "nhom05/home/light/state"

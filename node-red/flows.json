@@ -145,9 +145,9 @@
             }
         ],
         "tabs": [],
-        "order": 3,
+        "order": 1,
         "className": "",
-        "visible": "true",
+        "visible": true,
         "disabled": "false"
     },
     {
@@ -182,7 +182,7 @@
             }
         ],
         "tabs": [],
-        "order": 4,
+        "order": 3,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -219,7 +219,7 @@
             }
         ],
         "tabs": [],
-        "order": 5,
+        "order": 4,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -256,7 +256,7 @@
             }
         ],
         "tabs": [],
-        "order": 6,
+        "order": 5,
         "className": "",
         "visible": "true",
         "disabled": "false"
@@ -453,11 +453,106 @@
         "sessionExpiry": ""
     },
     {
+        "id": "ed910b7059df4660",
+        "type": "telegram bot",
+        "botname": "nhom05_SmartHome_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "2b64a056525174e2",
+        "type": "ui-group",
+        "name": "Đăng xuất",
+        "page": "7173281b1f50929e",
+        "width": "2",
+        "height": 1,
+        "order": 5,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "28c0bb4439af58a2",
+        "type": "tls-config",
+        "name": "",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": false,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "013280399ccca086",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "hbf28821.ala.asia-southeast1.emqxsl.com",
+        "port": "8883",
+        "tls": "28c0bb4439af58a2",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
         "id": "9bc2e613ec877345",
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 3,
+        "order": 4,
         "width": "4",
         "height": "1",
         "name": "nhiet-do",
@@ -481,7 +576,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 2,
+        "order": 3,
         "width": "4",
         "height": "1",
         "name": "do-am",
@@ -506,8 +601,8 @@
         "z": "fb7c89d7f2eeb81a",
         "name": "gas-gauge",
         "group": "c03493622cc9de13",
-        "order": 1,
-        "value": "payload",
+        "order": 2,
+        "value": "payload.gas",
         "valueType": "msg",
         "width": "4",
         "height": "4",
@@ -528,7 +623,7 @@
                 "textType": "label"
             },
             {
-                "from": "40",
+                "from": "65",
                 "color": "#ffc800",
                 "text": "",
                 "textType": "label"
@@ -548,8 +643,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 310,
-        "y": 300,
+        "x": 1430,
+        "y": 1660,
         "wires": [
             []
         ]
@@ -574,8 +669,8 @@
         "className": "",
         "value": "payload",
         "valueType": "msg",
-        "x": 1080,
-        "y": 340,
+        "x": 1460,
+        "y": 320,
         "wires": []
     },
     {
@@ -691,10 +786,12 @@
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 330,
-        "y": 400,
+        "x": 950,
+        "y": 1340,
         "wires": [
-            []
+            [
+                "d96edbba3a01cc35"
+            ]
         ]
     },
     {
@@ -719,12 +816,12 @@
                 "label": "ít nhất 1 chữ hoa, 8 ký tự, có chữ số",
                 "key": "password",
                 "type": "password",
-                "required": false,
+                "required": true,
                 "rows": null
             },
             {
                 "label": "Nhập lại mật khẩu",
-                "key": "password",
+                "key": "re-password",
                 "type": "password",
                 "required": false,
                 "rows": null
@@ -732,22 +829,25 @@
         ],
         "formValue": {
             "email": "",
-            "password": ""
+            "password": "",
+            "re-password": ""
         },
         "payload": "",
         "submit": "Đăng ký",
         "cancel": "",
-        "resetOnSubmit": true,
+        "resetOnSubmit": false,
         "topic": "topic",
         "topicType": "msg",
-        "splitLayout": "",
+        "splitLayout": false,
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 320,
-        "y": 440,
+        "x": 940,
+        "y": 1120,
         "wires": [
-            []
+            [
+                "b4d09175e8451e75"
+            ]
         ]
     },
     {
@@ -1137,51 +1237,23 @@
         ]
     },
     {
-        "id": "b843ebfa419cee32",
-        "type": "inject",
-        "z": "fb7c89d7f2eeb81a",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "1",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 90,
-        "y": 300,
-        "wires": [
-            [
-                "e88e7b848aac1fd8"
-            ]
-        ]
-    },
-    {
         "id": "e88e7b848aac1fd8",
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
-        "name": "function 7",
-        "func": "let randNum = Math.floor(Math.random()*100);\nmsg.payload = randNum;\nreturn msg;",
+        "name": "KiemTraNguongGas",
+        "func": "let gas = msg.payload.gas;\nlet isAlarm = context.get(\"isAlarm\") || false;\n\nif (!isAlarm && gas > 70)\n{\n    isAlarm = true;\n} else if (isAlarm && gas <= 65) {\n    isAlarm = false;\n}\n\ncontext.set(\"isAlarm\", isAlarm);\n\nif (isAlarm){\n    msg.payload = \"Rò rỉ khí gas !!!\";\n    msg.color = \"red\";\n} \nelse {\n    msg.payload = \"AN TOÀN\";\n    msg.color = \"green\";\n}\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 240,
-        "y": 360,
+        "x": 1200,
+        "y": 1720,
         "wires": [
             [
-                "eaab58651d561a36"
+                "eaab58651d561a36",
+                "921c5cfa8abd8ee0"
             ]
         ]
     },
@@ -1190,16 +1262,16 @@
         "type": "mqtt in",
         "z": "fb7c89d7f2eeb81a",
         "name": "",
-        "topic": "nhom05/smarthome/pir/status",
+        "topic": "nhom05/home/sensor/pir/state",
         "qos": "1",
         "datatype": "auto-detect",
-        "broker": "7b0e5d739fb80d10",
+        "broker": "013280399ccca086",
         "nl": false,
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 600,
-        "y": 260,
+        "x": 980,
+        "y": 240,
         "wires": [
             [
                 "ea227d5e46595780",
@@ -1213,15 +1285,15 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "function 1",
-        "func": "const message = String(msg.payload).trim();\nlet logs = context.get(\"logs\") || [];\nlet eventText = \"\";\n\nif (message === \"MOTION_DETECTED\") {\n    eventText = \"Có chuyển động\";\n} else if (message === \"CLEAR\") {\n    eventText = \"Không còn chuyển động.\";\n} else {\n    return null;\n}\n\nif (logs.length > 0 && logs[0][\"Sự kiện\"] === eventText) {\n    return null;\n}\n\nconst now = new Date();\nlogs.unshift({\n    \"Ngày\": now.toLocaleDateString(\"vi-VN\"),\n    \"Giờ\": now.toLocaleTimeString(\"vi-VN\"),\n    \"Sự kiện\": eventText\n});\n\nif (logs.length > 20) {\n    logs = logs.slice(0, 20);\n}\n\ncontext.set(\"logs\", logs);\nmsg.payload = logs;\nreturn msg;",
+        "func": "const message = String(msg.payload).trim();\nlet logs = context.get(\"logs\") || [];\nlet eventText = \"\";\n\nif (message == \"MOTION_DETECTED\") {\n    eventText = \"Có chuyển động\";\n} else if (message == \"CLEAR\") {\n    eventText = \"Không còn chuyển động.\";\n} else {\n    return null;\n}\n\nif (logs.length > 0 && logs[0][\"Sự kiện\"] === eventText) {\n    return null;\n}\n\nconst now = new Date();\nlogs.unshift({\n    \"Ngày\": now.toLocaleDateString(\"vi-VN\"),\n    \"Giờ\": now.toLocaleTimeString(\"vi-VN\"),\n    \"Sự kiện\": eventText\n});\n\nif (logs.length > 20) {\n    logs = logs.slice(0, 20);\n}\n\ncontext.set(\"logs\", logs);\nmsg.payload = logs;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 880,
-        "y": 260,
+        "x": 1260,
+        "y": 240,
         "wires": [
             [
                 "51ea0eec029036bb"
@@ -1233,7 +1305,7 @@
         "type": "debug",
         "z": "fb7c89d7f2eeb81a",
         "name": "debug 1",
-        "active": true,
+        "active": false,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
@@ -1241,15 +1313,15 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 660,
-        "y": 80,
+        "x": 1040,
+        "y": 60,
         "wires": []
     },
     {
         "id": "fd9b6b0848a839f0",
         "type": "inject",
         "z": "fb7c89d7f2eeb81a",
-        "name": "",
+        "name": "reset",
         "props": [
             {
                 "p": "payload"
@@ -1266,8 +1338,8 @@
         "topic": "",
         "payload": "[]",
         "payloadType": "json",
-        "x": 970,
-        "y": 60,
+        "x": 1350,
+        "y": 40,
         "wires": [
             [
                 "51ea0eec029036bb"
@@ -1304,8 +1376,8 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 1080,
-        "y": 260,
+        "x": 1460,
+        "y": 240,
         "wires": [
             []
         ]
@@ -1322,8 +1394,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 880,
-        "y": 340,
+        "x": 1260,
+        "y": 320,
         "wires": [
             [
                 "7bed70b71dc7cda3"
@@ -1334,7 +1406,7 @@
         "id": "6c2560f0d71a6217",
         "type": "inject",
         "z": "fb7c89d7f2eeb81a",
-        "name": "",
+        "name": "reset",
         "props": [
             {
                 "p": "payload"
@@ -1351,8 +1423,8 @@
         "topic": "",
         "payload": "[]",
         "payloadType": "json",
-        "x": 870,
-        "y": 140,
+        "x": 1250,
+        "y": 120,
         "wires": [
             [
                 "7bed70b71dc7cda3"
@@ -1364,7 +1436,7 @@
         "type": "mqtt out",
         "z": "fb7c89d7f2eeb81a",
         "name": "",
-        "topic": "nhom05/smarthome/pir/cmd",
+        "topic": "nhom05/home/sensor/pir/cmd",
         "qos": "1",
         "retain": "",
         "respTopic": "",
@@ -1372,8 +1444,8 @@
         "userProps": "",
         "correl": "",
         "expiry": "",
-        "broker": "7b0e5d739fb80d10",
-        "x": 1220,
+        "broker": "013280399ccca086",
+        "x": 1230,
         "y": 420,
         "wires": []
     },
@@ -1384,7 +1456,7 @@
         "name": "dk-PIR",
         "label": "PIR",
         "group": "f47ca29f1f744021",
-        "order": 1,
+        "order": 2,
         "width": "6",
         "height": "1",
         "passthru": false,
@@ -1433,7 +1505,7 @@
         "type": "mqtt out",
         "z": "fb7c89d7f2eeb81a",
         "name": "",
-        "topic": "nhom05/smarthome/relay/cmd",
+        "topic": "nhom05/home/light/cmd",
         "qos": "1",
         "retain": "",
         "respTopic": "",
@@ -1441,8 +1513,8 @@
         "userProps": "",
         "correl": "",
         "expiry": "",
-        "broker": "7b0e5d739fb80d10",
-        "x": 1230,
+        "broker": "013280399ccca086",
+        "x": 1210,
         "y": 620,
         "wires": []
     },
@@ -1460,6 +1532,561 @@
         "statusType": "auto",
         "x": 1180,
         "y": 720,
+        "wires": []
+    },
+    {
+        "id": "8955a7e58391275e",
+        "type": "e-mail",
+        "z": "fb7c89d7f2eeb81a",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "nguyentienphat061105@gmail.com",
+        "dname": "SmartHome",
+        "x": 1470,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "7193dc1e5a3e379b",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 3",
+        "func": "msg.topic = \"[SmartHome Nhóm 05] Test Cảnh Báo An Ninh\";\n\nconst now = new Date().toLocaleString(\"vi-VN\");\nmsg.payload = `Hệ thống SmartHome hoạt động bình thường.\\nThời gian kiểm tra: ${now}`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 840,
+        "wires": [
+            [
+                "8955a7e58391275e"
+            ]
+        ]
+    },
+    {
+        "id": "e88ad97daf70a0c1",
+        "type": "inject",
+        "z": "fb7c89d7f2eeb81a",
+        "d": true,
+        "name": "daily-8:00",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 08 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 990,
+        "y": 840,
+        "wires": [
+            [
+                "7193dc1e5a3e379b"
+            ]
+        ]
+    },
+    {
+        "id": "d1160fee998d7965",
+        "type": "telegram sender",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "thong-bao-nhanh",
+        "bot": "ed910b7059df4660",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1290,
+        "y": 940,
+        "wires": [
+            [
+                "2efbc20811df373f"
+            ]
+        ]
+    },
+    {
+        "id": "2efbc20811df373f",
+        "type": "debug",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "debug 4",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "05387fbb2f2e7696",
+        "type": "telegram receiver",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "SmartHome",
+        "bot": "ed910b7059df4660",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 1290,
+        "y": 1000,
+        "wires": [
+            [
+                "2efbc20811df373f"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "59f2b94046716301",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 4",
+        "func": "const chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst now = Date.now();\nconst lastAlert = context.get(\"lastTelegramAlert\") || 0;\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\nlet alertText = \"\";\nconst raw = String(msg.payload).trim();\n\nif (raw === \"MOTION_DETECTED\") {\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} else if (typeof msg.payload === \"object\" && msg.payload.gas > 70) {\n    alertText = `🔥 CẢNH BÁO KHÍ GAS!\\nNồng độ vượt ngưỡng an toàn: ${msg.payload.gas}%.`;\n} else {\n    return null;\n}\n\n// Kiểm tra cooldown 30s\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(\"lastTelegramAlert\", now);\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 940,
+        "wires": [
+            [
+                "d1160fee998d7965"
+            ]
+        ]
+    },
+    {
+        "id": "d81f5df636c83e65",
+        "type": "inject",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "MOTION_DETECTED",
+        "payloadType": "str",
+        "x": 1020,
+        "y": 1020,
+        "wires": [
+            [
+                "59f2b94046716301"
+            ]
+        ]
+    },
+    {
+        "id": "b862be973d473727",
+        "type": "http request",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1350,
+        "y": 1120,
+        "wires": [
+            [
+                "491d3f66667dceb2",
+                "6580fbfbe55f8f0d"
+            ]
+        ]
+    },
+    {
+        "id": "b4d09175e8451e75",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 5",
+        "func": "const email = String(msg.payload.email || \"\").trim().toLowerCase();\nconst rawPassword = String(msg.payload.password || \"\");\nconst rePassword = String(msg.payload[\"re-password\"] || \"\");\n\n// Hàm tiện ích gửi lỗi ra cổng 2 (tới thẳng show notification)\nfunction sendError(text) {\n    return [null, { payload: text, color: \"#dc3545\" }];\n}\n\n// 1. Kiểm tra định dạng email\nconst emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nif (!email || !emailRegex.test(email)) {\n    return sendError(\"⚠️ Vui lòng nhập địa chỉ email hợp lệ!\");\n}\n\n// 2. Kiểm tra ràng buộc mật khẩu: ít nhất 8 ký tự, 1 chữ hoa, 1 chữ số\nconst passwordRegex = /^(?=.*[A-Z])(?=.*\\d).{8,}$/;\nif (!passwordRegex.test(rawPassword)) {\n    return sendError(\"⚠️ Mật khẩu phải có ít nhất 8 ký tự, gồm 1 chữ hoa và 1 chữ số!\");\n}\n\n// 3. Kiểm tra nhập lại mật khẩu\nif (rawPassword !== rePassword) {\n    return sendError(\"⚠️ Mật khẩu nhập lại không khớp!\");\n}\n\nconst supabaseUrl = env.get(\"SUPABASE_URL\");\nconst supabaseKey = env.get(\"SUPABASE_SERVICE_KEY\");\n\nif (!supabaseUrl || !supabaseKey) {\n    node.error(\"Thiếu SUPABASE_URL hoặc SUPABASE_KEY trong biến môi trường!\", msg);\n    return null;\n}\n\n// 4. Đạt mọi ràng buộc -> Băm SHA-256 và gửi qua cổng 1 tới Supabase\nconst hashedPassword = crypto.createHash(\"sha256\").update(rawPassword).digest(\"hex\");\n\nmsg.method = \"POST\";\nmsg.url = `${supabaseUrl}/rest/v1/User`;\nmsg.headers = {\n    \"apikey\": supabaseKey,\n    \"Authorization\": `Bearer ${supabaseKey}`,\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"return=representation\"\n};\nmsg.payload = {\n    username: email,\n    password: hashedPassword\n};\n\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1160,
+        "y": 1120,
+        "wires": [
+            [
+                "b862be973d473727"
+            ],
+            [
+                "76e5ba17b871125f"
+            ]
+        ]
+    },
+    {
+        "id": "491d3f66667dceb2",
+        "type": "debug",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1580,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "a04dc7705e1a72cb",
+        "type": "ui-control",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "ui": "e856056180b5bda3",
+        "events": "change",
+        "outputs": 1,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 1840,
+        "y": 1340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d96edbba3a01cc35",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 8",
+        "func": "// Nhớ thêm module 'crypto' trong tab Setup của node function này!\n\nconst email = String(msg.payload.email || \"\").trim().toLowerCase();\nconst rawPassword = String(msg.payload.password || \"\");\n\nif (!email || !rawPassword) {\n    node.warn(\"Vui lòng nhập đầy đủ email và mật khẩu!\");\n    return null;\n}\n\n// Thay bằng Project URL và service_role secret key của bạn\nconst supabaseUrl = env.get(\"SUPABASE_URL\");\nconst supabaseKey = env.get(\"SUPABASE_SERVICE_KEY\");\n\nif (!supabaseUrl || !supabaseKey) {\n    node.error(\"Thiếu SUPABASE_URL hoặc SUPABASE_KEY trong biến môi trường!\", msg);\n    return null;\n}\n\n// Băm mật khẩu người dùng vừa nhập và lưu tạm vào msg để sang node sau so sánh\nmsg.inputPasswordHash = crypto.createHash(\"sha256\").update(rawPassword).digest(\"hex\");\nmsg.loginEmail = email;\n\nmsg.method = \"GET\";\n// Truy vấn chính xác dòng có cột username trùng với email (dùng encodeURIComponent để tránh lỗi ký tự '@')\nmsg.url = `${supabaseUrl}/rest/v1/User?username=eq.${encodeURIComponent(email)}&select=*`;\n\nmsg.headers = {\n    \"apikey\": supabaseKey,\n    \"Authorization\": `Bearer ${supabaseKey}`\n};\n\n// Xóa payload cũ trước khi gửi GET request\nmsg.payload = \"\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1140,
+        "y": 1340,
+        "wires": [
+            [
+                "ffc6d08e274d56c0"
+            ]
+        ]
+    },
+    {
+        "id": "ffc6d08e274d56c0",
+        "type": "http request",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1370,
+        "y": 1340,
+        "wires": [
+            [
+                "d346f793452fc44d"
+            ]
+        ]
+    },
+    {
+        "id": "d346f793452fc44d",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 9",
+        "func": "const users = msg.payload;\n\n// 1. Kiểm tra Supabase có trả về user nào khớp email không\nif (!Array.isArray(users) || users.length === 0) {\n    return [null, { payload: \"⚠️ Tài khoản không tồn tại!\", color: \"#dc3545\" }];\n}\nconst user = users[0];\nif (user.password !== msg.inputPasswordHash) {\n    return [null, { payload: \"❌ Sai mật khẩu! Vui lòng kiểm tra lại.\", color: \"#dc3545\" }];\n}\n\n// 3. Đăng nhập thành công -> Lưu trạng thái vào bộ nhớ flow của Node-RED\nflow.set(\"isLoggedIn\", true);\nflow.set(\"currentUser\", user.username);\n\n// 4. Gửi lệnh sang node ui-control để hiện các trang chức năng và tự động chuyển trang\n// (Sửa lại đúng tên các Page có trong Dashboard 2.0 của bạn)\nmsg.payload = {\n    pages: {\n        show: [\"Tổng Quan\", \"Lịch sử Cloud\", \"Dự báo mưa AI\", \"Chatbot\"],\n        hide: [\"Đăng nhập\"]\n    },\n    page: \"Tổng Quan\"\n};\n\nreturn msg;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1600,
+        "y": 1340,
+        "wires": [
+            [
+                "a04dc7705e1a72cb"
+            ],
+            [
+                "4d2415ea1b9c34a6"
+            ]
+        ]
+    },
+    {
+        "id": "25dc247750fb315e",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 10",
+        "func": "// 1. Xóa trạng thái đăng nhập để chặn các lệnh điều khiển MQTT\nflow.set(\"isLoggedIn\", false);\nflow.set(\"currentUser\", null);\n\n// 2. Ẩn 2 trang chức năng, hiện lại trang Đăng nhập và đẩy người dùng về đó\nmsg.payload = {\n    pages: {\n        hide: [\"Tổng Quan\", \"Lịch sử Cloud\", \"Dự báo mưa AI\", \"Chatbot\"],\n        show: [\"Đăng nhập\"]\n    },\n    page: \"Đăng nhập\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 1370,
+        "y": 1460,
+        "wires": [
+            [
+                "a04dc7705e1a72cb"
+            ]
+        ]
+    },
+    {
+        "id": "8fd9b518a9517a49",
+        "type": "ui-button",
+        "z": "fb7c89d7f2eeb81a",
+        "group": "2b64a056525174e2",
+        "name": "dang-xuat",
+        "label": "Đăng xuất",
+        "order": 1,
+        "width": "2",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 940,
+        "y": 1460,
+        "wires": [
+            [
+                "25dc247750fb315e"
+            ]
+        ]
+    },
+    {
+        "id": "76e5ba17b871125f",
+        "type": "ui-notification",
+        "z": "fb7c89d7f2eeb81a",
+        "ui": "e856056180b5bda3",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1510,
+        "y": 1240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b653472b7880a2a0",
+        "type": "inject",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "reset-page",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1190,
+        "y": 1540,
+        "wires": [
+            [
+                "25dc247750fb315e"
+            ]
+        ]
+    },
+    {
+        "id": "6580fbfbe55f8f0d",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 11",
+        "func": "// Kiểm tra mã phản hồi HTTP từ Supabase\nif (msg.statusCode === 201) {\n    msg.payload = \"✅ Đăng ký thành công! Vui lòng đăng nhập.\";\n    msg.color = \"#28a745\"; // Màu xanh lá báo thành công\n} else if (msg.statusCode === 409) {\n    msg.payload = \"⚠️ Email này đã được đăng ký trước đó!\";\n    msg.color = \"#dc3545\"; // Màu đỏ báo lỗi trùng tài khoản\n} else {\n    msg.payload = \"❌ Đăng ký thất bại. Vui lòng thử lại!\";\n    msg.color = \"#dc3545\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1510,
+        "y": 1180,
+        "wires": [
+            [
+                "76e5ba17b871125f"
+            ]
+        ]
+    },
+    {
+        "id": "4d2415ea1b9c34a6",
+        "type": "ui-notification",
+        "z": "fb7c89d7f2eeb81a",
+        "ui": "e856056180b5bda3",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "",
+        "x": 1810,
+        "y": 1420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18f17204686db730",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "nhom05/home/sensor/gas",
+        "topic": "nhom05/home/sensor/gas",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "013280399ccca086",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 910,
+        "y": 1680,
+        "wires": [
+            [
+                "1fe8715994883a6d",
+                "eaab58651d561a36",
+                "e88e7b848aac1fd8"
+            ]
+        ]
+    },
+    {
+        "id": "1fe8715994883a6d",
+        "type": "debug",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1140,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "921c5cfa8abd8ee0",
+        "type": "ui-text",
+        "z": "fb7c89d7f2eeb81a",
+        "group": "c03493622cc9de13",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1460,
+        "y": 1780,
         "wires": []
     }
 ]
