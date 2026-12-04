@@ -1,9 +1,20 @@
 #include <Arduino.h>
 #include "core/wifi_mqtt.h"
+
+#ifdef BUILD_KIET
 #include "modules/kiet/mq2_module.h"
 #include "modules/kiet/rfid_servo_module.h"
+#endif
+
+#ifdef BUILD_PHAT
 #include "modules/phat/pir_module.h"
 #include "modules/phat/relay_light_module.h"
+#endif
+
+#ifdef BUILD_QUY
+#include "modules/quy/dht22_module.h"
+#include "modules/quy/lcd_module.h"
+#endif
 
 
 void setup() {
@@ -11,25 +22,36 @@ void setup() {
 
   wifiMqttSetup();        // 1) ha tang truoc: bat dau noi WiFi + MQTT (khong cho)
 
-  // mq2Setup();             // 2) roi den tung module (phan cua Kiet)
-  // rfidServoSetup();
-  pirSetup();
-  relayLightSetup();
+#ifdef BUILD_KIET
   mq2Setup();             // 2) roi den tung module (phan cua Kiet)
   rfidServoSetup();
-  // dht22Setup();
-  // relaySetup();
+#endif
+
+#ifdef BUILD_PHAT
+  pirSetup();             // phan cua Phat
+  relayLightSetup();
+#endif
+
+#ifdef BUILD_QUY
+  dht22Setup();           // phan cua Quy
+  lcdSetup();
+#endif
 }
 
 void loop() {
   wifiMqttLoop();         // luon goi dau tien: giu ket noi, nhan tin
 
-  // mq2Loop();
-  // rfidServoLoop();
-  pirLoop();
-  relayLightLoop();
+#ifdef BUILD_KIET
   mq2Loop();
   rfidServoLoop();
-  // dht22Loop();
-  // relayLoop();
+#endif
+
+#ifdef BUILD_PHAT
+  pirLoop();
+  relayLightLoop();
+#endif
+
+#ifdef BUILD_QUY
+  dht22Loop();
+#endif
 }

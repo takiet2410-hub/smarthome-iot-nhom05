@@ -565,10 +565,10 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "28,5 °C",
-        "valueType": "str",
-        "x": 300,
-        "y": 180,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 560,
+        "y": 80,
         "wires": []
     },
     {
@@ -589,10 +589,10 @@
         "color": "#717171",
         "wrapText": false,
         "className": "",
-        "value": "65%",
-        "valueType": "str",
-        "x": 290,
-        "y": 240,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 570,
+        "y": 140,
         "wires": []
     },
     {
@@ -720,11 +720,11 @@
         "height": "3",
         "options": [
             {
-                "label": "Lời nhắn (4 dòng x 20 ký tự)",
+                "label": "Lời nhắn (tối đa 4 dòng, mỗi dòng tối đa 20 ký tự)",
                 "key": "message",
                 "type": "multiline",
                 "required": true,
-                "rows": 3
+                "rows": 4
             }
         ],
         "formValue": {
@@ -733,17 +733,19 @@
         "payload": "",
         "submit": "Gửi lên LCD",
         "cancel": "Xóa",
-        "resetOnSubmit": true,
+        "resetOnSubmit": false,
         "topic": "topic",
         "topicType": "msg",
         "splitLayout": "",
         "className": "",
         "passthru": false,
         "dropdownOptions": [],
-        "x": 610,
-        "y": 680,
+        "x": 70,
+        "y": 560,
         "wires": [
-            []
+            [
+                "a1b2c3d4e5f60003"
+            ]
         ]
     },
     {
@@ -862,25 +864,25 @@
         "category": "topic",
         "categoryType": "msg",
         "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
         "xAxisType": "time",
         "xAxisFormat": "",
         "xAxisFormatType": "auto",
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
         "ymin": "",
         "ymax": "",
         "bins": 10,
-        "action": "append",
+        "action": "replace",
         "stackSeries": false,
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
+        "removeOlder": "",
         "removeOlderUnit": "3600",
         "removeOlderPoints": "",
         "colors": [
@@ -906,8 +908,8 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 700,
-        "y": 480,
+        "x": 740,
+        "y": 540,
         "wires": [
             []
         ]
@@ -924,25 +926,25 @@
         "category": "topic",
         "categoryType": "msg",
         "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
         "xAxisType": "time",
         "xAxisFormat": "",
         "xAxisFormatType": "auto",
         "xmin": "",
         "xmax": "",
         "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
         "ymin": "",
         "ymax": "",
         "bins": 10,
-        "action": "append",
+        "action": "replace",
         "stackSeries": false,
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": 1,
+        "removeOlder": "",
         "removeOlderUnit": "3600",
         "removeOlderPoints": "",
         "colors": [
@@ -968,60 +970,10 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 690,
-        "y": 520,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "1f55c25f4bc34ab7",
-        "type": "inject",
-        "z": "fb7c89d7f2eeb81a",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "1",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 350,
-        "y": 520,
-        "wires": [
-            [
-                "1a0a33b1a3d4984f"
-            ]
-        ]
-    },
-    {
-        "id": "1a0a33b1a3d4984f",
-        "type": "function",
-        "z": "fb7c89d7f2eeb81a",
-        "name": "function 6",
-        "func": "let randNum = Math.floor(Math.random()*100);\nmsg.payload = randNum;\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 500,
+        "x": 730,
         "y": 580,
         "wires": [
-            [
-                "2f4e312a6320de75",
-                "74e8878ce0d478f3"
-            ]
+            []
         ]
     },
     {
@@ -2088,5 +2040,227 @@
         "x": 1460,
         "y": 1780,
         "wires": []
+    },
+    {
+        "id": "a1b2c3d4e5f60001",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "DHT22 Sensor",
+        "topic": "nhom05/home/sensor/dht22",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "013280399ccca086",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 80,
+        "wires": [
+            [
+                "a1b2c3d4e5f60002",
+                "a1b2c3d4e5f60005"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60002",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Parse DHT22",
+        "func": "let data = msg.payload;\nif (typeof data === 'string') {\n    try {\n        data = JSON.parse(data);\n    } catch (e) {\n        return [null, null];\n    }\n}\nif (data && data.temp !== undefined && data.humi !== undefined) {\n    const tempMsg = { payload: Number(data.temp).toFixed(1) + \" °C\" };\n    const humiMsg = { payload: Number(data.humi).toFixed(1) + \" %\" };\n    return [tempMsg, humiMsg];\n}\nreturn [null, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 80,
+        "wires": [
+            [
+                "9bc2e613ec877345"
+            ],
+            [
+                "677d9ee0010f7ce7"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60003",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Chuan hoa LCD",
+        "func": "const raw = (msg.payload && msg.payload.message) ? String(msg.payload.message) : String(msg.payload || \"\");\nconst clean = raw\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/đ/g, \"d\")\n    .replace(/Đ/g, \"D\")\n    .replace(/\\r/g, \"\");\n\nif (!clean.trim()) {\n    return [null, { payload: \"⚠️ Vui lòng nhập nội dung lời nhắn!\", color: \"#dc3545\" }];\n}\n\nconst lines = clean.split(\"\\n\");\nif (lines.length > 4) {\n    return [null, { payload: `⚠️ Tối đa 4 dòng cho LCD 2004 (bạn đang nhập ${lines.length} dòng)!`, color: \"#dc3545\" }];\n}\n\nfor (let i = 0; i < lines.length; i++) {\n    if (lines[i].length > 20) {\n        return [null, { payload: `⚠️ Dòng ${i + 1} vượt quá 20 ký tự (${lines[i].length}/20 ký tự)!`, color: \"#dc3545\" }];\n    }\n}\n\nconst mqttMsg = { payload: clean };\nconst okToast = { payload: \"✅ Đã gửi lời nhắn lên màn hình LCD!\", color: \"#28a745\" };\nreturn [mqttMsg, okToast];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 100,
+        "y": 640,
+        "wires": [
+            [
+                "a1b2c3d4e5f60004"
+            ],
+            [
+                "76e5ba17b871125f"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60004",
+        "type": "mqtt out",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "LCD Message",
+        "topic": "nhom05/home/lcd/msg",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "013280399ccca086",
+        "x": 100,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "a1b2c3d4e5f60005",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Prepare Supabase POST",
+        "func": "const supabaseUrl = (env.get(\"SUPABASE_URL\") || \"\").trim();\nconst supabaseKey = (env.get(\"SUPABASE_SERVICE_KEY\") || env.get(\"SUPABASE_ANON_KEY\") || env.get(\"SUPABASE_KEY\") || \"\").trim();\nif (!supabaseUrl || !supabaseKey) {\n    node.warn(\"Thiếu SUPABASE_URL hoặc SUPABASE_SERVICE_KEY trong .env\");\n    return null;\n}\n\nlet data = msg.payload;\nif (typeof data === \"string\") {\n    try { data = JSON.parse(data); } catch (e) { return null; }\n}\nif (!data || data.temp === undefined || data.humi === undefined) return null;\n\n// Ghi bản ghi đầu tiên ngay lập tức, các lần sau mỗi 60 giây (đúng Proposal ID 5)\nconst LOG_INTERVAL_MS = 60 * 1000;\nconst now = Date.now();\nconst lastLog = context.get(\"lastSupabaseLog\") || 0;\nif (lastLog !== 0 && (now - lastLog) < LOG_INTERVAL_MS) {\n    return null;\n}\ncontext.set(\"lastSupabaseLog\", now);\n\nmsg.url = `${supabaseUrl.replace(/\\/+$/, \"\")}/rest/v1/dht22_logs`;\nmsg.method = \"POST\";\nmsg.headers = {\n    \"apikey\": supabaseKey,\n    \"Content-Type\": \"application/json\",\n    \"Prefer\": \"return=minimal\"\n};\nif (supabaseKey.startsWith(\"eyJ\")) {\n    msg.headers[\"Authorization\"] = `Bearer ${supabaseKey}`;\n}\nmsg.payload = {\n    temp: Number(data.temp),\n    humi: Number(data.humi)\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 240,
+        "wires": [
+            [
+                "a1b2c3d4e5f60006"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60006",
+        "type": "http request",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Supabase POST",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 130,
+        "y": 360,
+        "wires": [
+            [
+                "a1b2c3d4e5f60008"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60007",
+        "type": "inject",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Load Chart Data",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 90,
+        "y": 460,
+        "wires": [
+            [
+                "a1b2c3d4e5f60008"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60008",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Prepare Supabase GET",
+        "func": "const supabaseUrl = (env.get(\"SUPABASE_URL\") || \"\").trim();\nconst supabaseKey = (env.get(\"SUPABASE_SERVICE_KEY\") || env.get(\"SUPABASE_ANON_KEY\") || env.get(\"SUPABASE_KEY\") || \"\").trim();\nif (!supabaseUrl || !supabaseKey) {\n    node.warn(\"Thiếu SUPABASE_URL hoặc SUPABASE_SERVICE_KEY trong .env\");\n    return null;\n}\n\nmsg.url = `${supabaseUrl.replace(/\\/+$/, \"\")}/rest/v1/dht22_logs?select=temp,humi,created_at&order=created_at.desc&limit=30`;\nmsg.method = \"GET\";\nmsg.headers = {\n    \"apikey\": supabaseKey\n};\nif (supabaseKey.startsWith(\"eyJ\")) {\n    msg.headers[\"Authorization\"] = `Bearer ${supabaseKey}`;\n}\nmsg.payload = \"\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 420,
+        "wires": [
+            [
+                "a1b2c3d4e5f60009"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60009",
+        "type": "http request",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Supabase GET",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 580,
+        "y": 440,
+        "wires": [
+            [
+                "a1b2c3d4e5f60010"
+            ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60010",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "Format Chart Data",
+        "func": "if (!Array.isArray(msg.payload)) return [null, null];\n\nconst rows = msg.payload.slice().reverse();\nconst tempPoints = rows.map(r => ({\n    x: new Date(r.created_at).getTime(),\n    y: Number(r.temp)\n}));\nconst humiPoints = rows.map(r => ({\n    x: new Date(r.created_at).getTime(),\n    y: Number(r.humi)\n}));\n\nreturn [\n    { topic: \"Nhiệt độ (°C)\", payload: tempPoints },\n    { topic: \"Độ ẩm (%)\", payload: humiPoints }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 560,
+        "wires": [
+            [
+                "2f4e312a6320de75"
+            ],
+            [
+                "74e8878ce0d478f3"
+            ]
+        ]
     }
 ]
