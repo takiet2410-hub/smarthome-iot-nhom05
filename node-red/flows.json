@@ -882,8 +882,8 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": "",
-        "removeOlderUnit": "3600",
+        "removeOlder": 52,
+        "removeOlderUnit": "604800",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -944,8 +944,8 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": "",
-        "removeOlderUnit": "3600",
+        "removeOlder": 52,
+        "removeOlderUnit": "604800",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -2105,7 +2105,7 @@
                 "a1b2c3d4e5f60004"
             ],
             [
-                "76e5ba17b871125f"
+                "a1b2c3d4e5f60011"
             ]
         ]
     },
@@ -2261,6 +2261,30 @@
             [
                 "74e8878ce0d478f3"
             ]
+        ]
+    },
+    {
+        "id": "a1b2c3d4e5f60011",
+        "type": "ui-notification",
+        "z": "fb7c89d7f2eeb81a",
+        "ui": "e856056180b5bda3",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "lcd-notification",
+        "x": 110,
+        "y": 780,
+        "wires": [
+            []
         ]
     }
 ]
