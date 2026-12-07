@@ -560,7 +560,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 4,
+        "order": 5,
         "width": "4",
         "height": "1",
         "name": "nhiet-do",
@@ -584,7 +584,7 @@
         "type": "ui-text",
         "z": "fb7c89d7f2eeb81a",
         "group": "c03493622cc9de13",
-        "order": 3,
+        "order": 4,
         "width": "4",
         "height": "1",
         "name": "do-am",
@@ -609,7 +609,7 @@
         "z": "fb7c89d7f2eeb81a",
         "name": "gas-gauge",
         "group": "c03493622cc9de13",
-        "order": 2,
+        "order": 3,
         "value": "payload.gas",
         "valueType": "msg",
         "width": "4",
@@ -627,18 +627,6 @@
             {
                 "from": "0",
                 "color": "#5cd65c",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "65",
-                "color": "#ffc800",
-                "text": "",
-                "textType": "label"
-            },
-            {
-                "from": "70",
-                "color": "#ea5353",
                 "text": "",
                 "textType": "label"
             }
@@ -1085,7 +1073,7 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "KiemTraNguongGas",
-        "func": "let gas = msg.payload.gas;\nlet isAlarm = context.get(\"isAlarm\") || false;\n\nif (!isAlarm && gas > 70)\n{\n    isAlarm = true;\n} else if (isAlarm && gas <= 65) {\n    isAlarm = false;\n}\n\ncontext.set(\"isAlarm\", isAlarm);\n\nif (isAlarm){\n    msg.payload = \"Rò rỉ khí gas !!!\";\n    msg.color = \"red\";\n} \nelse {\n    msg.payload = \"AN TOÀN\";\n    msg.color = \"green\";\n}\n\nreturn msg;",
+        "func": "let th = Number(global.get(\"gasThreshold\"));\nlet threshold = Number.isFinite(th) ? th : 70;\nlet gas = msg.payload?.gas;\nif (typeof gas !== \"number\") return null;\n\nif (gas > threshold){\n    msg.payload = \"Rò rỉ khí gas !!!\";\n    msg.color = \"red\";\n} \nelse {\n    msg.payload = \"AN TOÀN\";\n    msg.color = \"green\";\n}\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2180,6 +2168,120 @@
         ]
     },
     {
+        "id": "720b2846fba2176b",
+        "type": "ui-slider",
+        "z": "fb7c89d7f2eeb81a",
+        "group": "c03493622cc9de13",
+        "name": "gasThresholdSlider",
+        "label": "Ngưỡng Gas Báo Động",
+        "tooltip": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "always",
+        "min": 0,
+        "max": "100",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 890,
+        "y": 1800,
+        "wires": [
+            [
+                "fba27a586297382a"
+            ]
+        ]
+    },
+    {
+        "id": "fba27a586297382a",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "dat_nguong_gas",
+        "func": "const v = Math.round(Number(msg.payload));\nglobal.set('gasThreshold', v);\nmsg.payload = String(v);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1130,
+        "y": 1800,
+        "wires": [
+            [
+                "a8294978d8e99f35"
+            ]
+        ]
+    },
+    {
+        "id": "a8294978d8e99f35",
+        "type": "mqtt out",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "topic": "nhom05/home/sensor/gas/threshold",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "013280399ccca086",
+        "x": 1020,
+        "y": 1880,
+        "wires": []
+    },
+    {
+        "id": "e2d013660f09fab5",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "topic": "nhom05/home/sensor/gas/threshold",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "013280399ccca086",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 780,
+        "y": 2000,
+        "wires": [
+            [
+                "ad4d2b42edf323f5"
+            ]
+        ]
+    },
+    {
+        "id": "ad4d2b42edf323f5",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "nhan_nguong_gas",
+        "func": "// MQTT -> khôi phục ngưỡng (sau khi khởi động lại Node-RED, hoặc khi có người khác đổi ngưỡng)\nconst v = Math.round(Number(msg.payload));\n\nif (global.get('gasThreshold') === v) return null; \n//Nguong khong thay doi\n\nglobal.set('gasThreshold', v);\nmsg.payload = v; // đưa lên slider để hiển thị giá trị khôi phục\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 910,
+        "y": 2080,
+        "wires": [
+            [
+                "720b2846fba2176b"
+            ]
+        ]
+    },
+    {
         "id": "9cd9138cecd01649",
         "type": "ui-text-input",
         "z": "09caf1d7016b1f79",
@@ -2341,7 +2443,7 @@
         "type": "function",
         "z": "09caf1d7016b1f79",
         "name": "ghep_prompt",
-        "func": "//output 4 cong la 1 mang []:\n//// 4 dau ra cho 4 node: [0] http request | [1] khung chat | [2] xoa o nhap | [3] di thang toi xu-ly-tra-loi (khi loi som)\n\nconst MODEL = env.get('GEMINI_MODEL') || 'gemini-2.5-flash';\nconst API_KEY = env.get('GEMINI_API_KEY');\nconst GAS_THRESHOLD = 70;   \nconst STALE_MS = 60000;      // du lieu cu hon 60 giay = khong con moi\n\nconst MIN_GAP_MS = 3000; //Thoi gian gap giua 2 cau hoi\nconst BUSY_MS = 25000;           // coi cau truoc la \"treo\" neu qua 25 giay\nconst MAX_QUESTION = 300;\nconst MAX_LOG = 20;\n\nconst now = Date.now();\nlet quest = String(msg.payload === undefined || msg.payload === null ? '' : msg.payload).trim();\n\nif (!quest) return null; // return [null, null, null, null]; tuong duong dung han luong, khong gui bat ky goi tin nao ra 4 cong\n\nif (quest.length > MAX_QUESTION) quest = quest.slice(0, MAX_QUESTION);\n\nconst chatLog = flow.get('chatLog') || [];\nconst clearBox = {payload: ''};\n\n//logic chan khi dang xu ly prompt hoac hoi lien tiep qua nhanh\nconst busyAt = flow.get('chatBusy');\nconst lastAt = flow.get('chatLastAt') || 0;\nif ((busyAt && now - busyAt < BUSY_MS) || now - lastAt < MIN_GAP_MS)\n{\n    const view = chatLog.concat([{ role: 'bot', text: 'Mình đang bận trả lời câu trước, bạn đợi vài giây rồi hỏi tiếp nhé.' }]);\n    return [null, { payload: view }, null, null];\n}\n// tach ra 1 mang view rieng khong anh huong toi chatlog de hien thi tin nhan.\n\n//Dung` context tu bo nho system flow \n\nconst sys = flow.get('sys') || {};\n\nfunction pack(x) {\n    if (!x) return {gia_tri: null, cach_day_giay: null, con_moi: false};\n    const age = now - x.t;\n    return {gia_tri: x.v, cach_day_giay: Math.round(age / 1000), con_moi: age <= STALE_MS}\n}\n\nconst gas = pack(sys.gas);\nlet ketLuanGas = 'KHONG_CO_DU_LIEU_MOI';\nif (gas.con_moi && typeof gas.gia_tri === 'number')\n{\n    ketLuanGas = gas.gia_tri > GAS_THRESHOLD ? 'NGUY_HIEM_VUOT_NGUONG' : 'AN_TOAN';\n}\n\nconst motionAge = sys.motionLast ? now - sys.motionLast : null;\n\n//tong hop cac context lay tu sys trong bo nho flow\nconst ctx = {\n    gio_viet_nam: new Date(now + 7*3600*1000).toISOString().replace('T', ' ').slice(0,19),\n    esp32: sys.online ? sys.online.v : 'chua_ro',\n    nhiet_do_C: pack(sys.temp),\n    do_am_phan_tram: pack(sys.humi),\n    khi_gas_phan_tram: gas,\n    nguong_gas_nguy_hiem_phan_tram: GAS_THRESHOLD,\n    ket_luan_gas: ketLuanGas,\n    chuyen_dong: {\n        lan_cuoi_cach_day_giay: motionAge === null ? null : Math.round(motionAge / 1000),\n        co_chuyen_dong_trong_60_giay: motionAge !==  null && motionAge <= STALE_MS\n    },\n    den: sys.light ? (sys.light.v === 'ON' ? 'BAT' : 'TAT') : null\n};\n\n//Cap nhat khung chat\n\nchatLog.push({ role: 'user', text: quest });\nchatLog.push({ role: 'bot', text: 'Đang suy nghĩ...', pending: true });\nwhile (chatLog.length > MAX_LOG) chatLog.shift();\n// tai day push luon ca doan chat Dang suy nghi, kem theo do la key pending = true\n// muc dich la de khi co dap an gui ve, chi can tim dung phan tu co pending va ghi de len.\n\n\nflow.set('chatLog', chatLog);\nflow.set('chatBusy', now);\nflow.set('chatLastAt', now);\nconst  uiMsg = { payload: chatLog.slice() };\n//.slice() tạo ra 1 copy, tranh viec tro cung 1 vung nho\n\nmsg.question = quest;\nmsg.ctx = ctx;\n\nif (!API_KEY) {\n    msg.error = { message: 'Chưa cấu hình biến môi trường GEMINI_API_KEY' };\n    return [null, uiMsg, clearBox, msg];\n}\n\n\n//Cau prompt\nconst sysText = [\n    'Bạn là trợ lý của hệ thống nhà thông minh Nhóm 05 (ESP32 với cảm biến nhiệt độ - độ ẩm, khí gas, chuyển động và đèn).',\n    'Quy tắc:',\n    '1. Chỉ trả lời dựa trên \"DỮ LIỆU HỆ THỐNG\" bên dưới. Tuyệt đối không bịa số liệu.',\n    '2. Nếu một giá trị là null hoặc \"con_moi\" là false, hãy nói rõ là chưa có dữ liệu mới và nêu dữ liệu cũ (nếu có).',\n    '3. Khi nói về độ an toàn, dùng trường \"ket_luan_gas\" đã được tính sẵn, không tự tính lại ngưỡng.',\n    '4. Trả lời bằng tiếng Việt, ngắn gọn 1-3 câu, giọng thân thiện, không dùng markdown, danh sách hay emoji.',\n    '5. Nếu người dùng hỏi điều không liên quan đến ngôi nhà, từ chối nhẹ nhàng và gợi ý họ hỏi về nhà.',\n    '',\n    'DỮ LIỆU HỆ THỐNG HIỆN TẠI (JSON):',\n    JSON.stringify(ctx) // dua ve string de api gemini doc duoc\n].join('\\n'); // dung de noi cac phan tu ben trong sysText thanh 1 string duy nhat, cach nhau bang \\n\n\n// Lấy lịch sử các cặp hội thoại đã hoàn tất (role: 'user' và 'model') để Gemini nhớ ngữ cảnh.\n// Lưu ý: Lệnh flow.set('chatHistory') nằm ở node xử lý phản hồi phía sau http request,\n// chỉ lưu sau khi Gemini trả lời thành công để tránh làm lệch cặp user-model nếu API lỗi.\nconst history = flow.get('chatHistory') || [];\n// vd: mang history se luu (truoc khi chay .map())\n/*\n[\n  { role: 'user',  text: 'Nhiệt độ phòng bao nhiêu?' },\n  { role: 'model', text: 'Nhiệt độ hiện tại là 29.5 độ C.' }\n]\n*/\n\n\n//chuyen doi dinh dang tung tin nhan luu trong mang history sang dang JSON cho gemini API doc contents\n//.map duyet tung phan tu ll tu dau -> cuoi, ap dung cong thuc bien doi len tung phan tu \"h\" trong history -> mang moi\nconst contents = history.map(h => ({ role: h.role,   parts: [{text: h.text}] }) );\n//gemini api khong cho phep text ngang hang voi role\n// phai goi text vao trong 1 mang ten la parts, vd (sau khi chay .map()):\n/*\n[\n  { role: 'user',  parts: [{ text: 'Nhiệt độ phòng bao nhiêu?' }] },\n  { role: 'model', parts: [{ text: 'Nhiệt độ hiện tại là 29.5 độ C.' }] }\n]\n*/\n\n/*\nconst contents = [];\nfor (const h of history) {\n    contents.push({\n        role: h.role,\n        parts: [{ text: h.text }] //key là parts, value là 1 mảng có 1 object {text: h.text}\n    });\n}\n*/\n\n//day cau hoi vua hoi vao contents\ncontents.push({ role: 'user', parts: [{ text: quest}] });\n\n//cau hinh yeu cau goi API\nmsg.url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent'; //dia chi may chu nhan tin\nmsg.headers = {'Content-Type':  'application/json', 'x-goog-api-key': API_KEY}; //khai bao dinh dang chuan HTTP + key\nmsg.payload = {\n    system_instruction: { parts: [{ text: sysText}] }, //huong dan cho model\n    contents: contents, //mang cuoc tro chuyen\n    generationConfig: {temperature: 0.2, maxOutputTokens: 1024} //0.2 do sang tao thap\n}; //thong tin gui len gemini cho ham :generateContent\nreturn [msg, uiMsg, clearBox, null];",
+        "func": "//output 4 cong la 1 mang []:\n//// 4 dau ra cho 4 node: [0] http request | [1] khung chat | [2] xoa o nhap | [3] di thang toi xu-ly-tra-loi (khi loi som)\n\nconst MODEL = env.get('GEMINI_MODEL') || 'gemini-2.5-flash';\nconst API_KEY = env.get('GEMINI_API_KEY');\nconst thSlider = Number(global.get('gasThreshold'));   // nguong do slider dat lay tu global\nconst GAS_THRESHOLD = Number.isFinite(thSlider) ? thSlider : 70;   // neu chua keo slider thi mac dinh 70\nconst STALE_MS = 60000;      // du lieu cu hon 60 giay = khong con moi\n\nconst MIN_GAP_MS = 3000; //Thoi gian gap giua 2 cau hoi\nconst BUSY_MS = 25000;           // coi cau truoc la \"treo\" neu qua 25 giay\nconst MAX_QUESTION = 300;\nconst MAX_LOG = 20;\n\nconst now = Date.now();\nlet quest = String(msg.payload === undefined || msg.payload === null ? '' : msg.payload).trim();\n\nif (!quest) return null; // return [null, null, null, null]; tuong duong dung han luong, khong gui bat ky goi tin nao ra 4 cong\n\nif (quest.length > MAX_QUESTION) quest = quest.slice(0, MAX_QUESTION);\n\nconst chatLog = flow.get('chatLog') || [];\nconst clearBox = {payload: ''};\n\n//logic chan khi dang xu ly prompt hoac hoi lien tiep qua nhanh\nconst busyAt = flow.get('chatBusy');\nconst lastAt = flow.get('chatLastAt') || 0;\nif ((busyAt && now - busyAt < BUSY_MS) || now - lastAt < MIN_GAP_MS)\n{\n    const view = chatLog.concat([{ role: 'bot', text: 'Mình đang bận trả lời câu trước, bạn đợi vài giây rồi hỏi tiếp nhé.' }]);\n    return [null, { payload: view }, null, null];\n}\n// tach ra 1 mang view rieng khong anh huong toi chatlog de hien thi tin nhan.\n\n//Dung` context tu bo nho system flow \n\nconst sys = flow.get('sys') || {};\n\nfunction pack(x) {\n    if (!x) return {gia_tri: null, cach_day_giay: null, con_moi: false};\n    const age = now - x.t;\n    return {gia_tri: x.v, cach_day_giay: Math.round(age / 1000), con_moi: age <= STALE_MS}\n}\n\nconst gas = pack(sys.gas);\nlet ketLuanGas = 'KHONG_CO_DU_LIEU_MOI';\nif (gas.con_moi && typeof gas.gia_tri === 'number')\n{\n    ketLuanGas = gas.gia_tri > GAS_THRESHOLD ? 'NGUY_HIEM_VUOT_NGUONG' : 'AN_TOAN';\n}\n\nconst motionAge = sys.motionLast ? now - sys.motionLast : null;\n\n//tong hop cac context lay tu sys trong bo nho flow\nconst ctx = {\n    gio_viet_nam: new Date(now + 7*3600*1000).toISOString().replace('T', ' ').slice(0,19),\n    esp32: sys.online ? sys.online.v : 'chua_ro',\n    nhiet_do_C: pack(sys.temp),\n    do_am_phan_tram: pack(sys.humi),\n    khi_gas_phan_tram: gas,\n    nguong_gas_nguy_hiem_phan_tram: GAS_THRESHOLD,\n    ket_luan_gas: ketLuanGas,\n    chuyen_dong: {\n        lan_cuoi_cach_day_giay: motionAge === null ? null : Math.round(motionAge / 1000),\n        co_chuyen_dong_trong_60_giay: motionAge !==  null && motionAge <= STALE_MS\n    },\n    den: sys.light ? (sys.light.v === 'ON' ? 'BAT' : 'TAT') : null\n};\n\n//Cap nhat khung chat\n\nchatLog.push({ role: 'user', text: quest });\nchatLog.push({ role: 'bot', text: 'Đang suy nghĩ...', pending: true });\nwhile (chatLog.length > MAX_LOG) chatLog.shift();\n// tai day push luon ca doan chat Dang suy nghi, kem theo do la key pending = true\n// muc dich la de khi co dap an gui ve, chi can tim dung phan tu co pending va ghi de len.\n\n\nflow.set('chatLog', chatLog);\nflow.set('chatBusy', now);\nflow.set('chatLastAt', now);\nconst  uiMsg = { payload: chatLog.slice() };\n//.slice() tạo ra 1 copy, tranh viec tro cung 1 vung nho\n\nmsg.question = quest;\nmsg.ctx = ctx;\n\nif (!API_KEY) {\n    msg.error = { message: 'Chưa cấu hình biến môi trường GEMINI_API_KEY' };\n    return [null, uiMsg, clearBox, msg];\n}\n\n\n//Cau prompt\nconst sysText = [\n    'Bạn là trợ lý của hệ thống nhà thông minh Nhóm 05 (ESP32 với cảm biến nhiệt độ - độ ẩm, khí gas, chuyển động và đèn).',\n    'Quy tắc:',\n    '1. Chỉ trả lời dựa trên \"DỮ LIỆU HỆ THỐNG\" bên dưới. Tuyệt đối không bịa số liệu.',\n    '2. Nếu một giá trị là null hoặc \"con_moi\" là false, hãy nói rõ là chưa có dữ liệu mới và nêu dữ liệu cũ (nếu có).',\n    '3. Khi nói về độ an toàn, dùng trường \"ket_luan_gas\" đã được tính sẵn, không tự tính lại ngưỡng.',\n    '4. Trả lời bằng tiếng Việt, ngắn gọn 1-3 câu, giọng thân thiện, không dùng markdown, danh sách hay emoji.',\n    '5. Nếu người dùng hỏi điều không liên quan đến ngôi nhà, từ chối nhẹ nhàng và gợi ý họ hỏi về nhà.',\n    '',\n    'DỮ LIỆU HỆ THỐNG HIỆN TẠI (JSON):',\n    JSON.stringify(ctx) // dua ve string de api gemini doc duoc\n].join('\\n'); // dung de noi cac phan tu ben trong sysText thanh 1 string duy nhat, cach nhau bang \\n\n\n// Lấy lịch sử các cặp hội thoại đã hoàn tất (role: 'user' và 'model') để Gemini nhớ ngữ cảnh.\n// Lưu ý: Lệnh flow.set('chatHistory') nằm ở node xử lý phản hồi phía sau http request,\n// chỉ lưu sau khi Gemini trả lời thành công để tránh làm lệch cặp user-model nếu API lỗi.\nconst history = flow.get('chatHistory') || [];\n// vd: mang history se luu (truoc khi chay .map())\n/*\n[\n  { role: 'user',  text: 'Nhiệt độ phòng bao nhiêu?' },\n  { role: 'model', text: 'Nhiệt độ hiện tại là 29.5 độ C.' }\n]\n*/\n\n\n//chuyen doi dinh dang tung tin nhan luu trong mang history sang dang JSON cho gemini API doc contents\n//.map duyet tung phan tu ll tu dau -> cuoi, ap dung cong thuc bien doi len tung phan tu \"h\" trong history -> mang moi\nconst contents = history.map(h => ({ role: h.role,   parts: [{text: h.text}] }) );\n//gemini api khong cho phep text ngang hang voi role\n// phai goi text vao trong 1 mang ten la parts, vd (sau khi chay .map()):\n/*\n[\n  { role: 'user',  parts: [{ text: 'Nhiệt độ phòng bao nhiêu?' }] },\n  { role: 'model', parts: [{ text: 'Nhiệt độ hiện tại là 29.5 độ C.' }] }\n]\n*/\n\n/*\nconst contents = [];\nfor (const h of history) {\n    contents.push({\n        role: h.role,\n        parts: [{ text: h.text }] //key là parts, value là 1 mảng có 1 object {text: h.text}\n    });\n}\n*/\n\n//day cau hoi vua hoi vao contents\ncontents.push({ role: 'user', parts: [{ text: quest}] });\n\n//cau hinh yeu cau goi API\nmsg.url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent'; //dia chi may chu nhan tin\nmsg.headers = {'Content-Type':  'application/json', 'x-goog-api-key': API_KEY}; //khai bao dinh dang chuan HTTP + key\nmsg.payload = {\n    system_instruction: { parts: [{ text: sysText}] }, //huong dan cho model\n    contents: contents, //mang cuoc tro chuyen\n    generationConfig: {temperature: 0.2, maxOutputTokens: 1024} //0.2 do sang tao thap\n}; //thong tin gui len gemini cho ham :generateContent\nreturn [msg, uiMsg, clearBox, null];",
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
@@ -2394,7 +2496,7 @@
         "type": "function",
         "z": "09caf1d7016b1f79",
         "name": "xu_ly_tra_loi",
-        "func": "const GAS_THRESHOLD = 70;\nconst ctx = msg.ctx || {};\nconst quest = msg.question || '';\nlet answer = null;\nlet note = '';\n\nif (msg.error)\n{\n    note = 'Không gọi được Gemini: ' + (msg.error.message || 'lỗi mạng');\n}\nelse if (msg.statusCode === 200) {\n    const parts = msg.payload?.candidates?.[0]?.content?.parts;\n    if (Array.isArray(parts))\n    {\n        answer = parts.map(p => p.text  || '').join('').trim();\n    }\n    if (!answer)\n    {\n        answer = null;\n        note = 'Gemini không trả về nội dung (có thể bị chặn hoặc hết giới hạn token)';\n    }\n}\nelse {\n    const detail = msg.payload?.error?.message || '';\n    note = 'Gemini trả mã lỗi' + msg.statusCode + (detail ? ': ' + detail : '');\n}\n\n//Fallback answer phong khi API bi loi\nfunction fallback()\n{\n    const f = (x, unit) => (x && x.gia_tri !== null) ?\n    x.gia_tri + unit + (x.con_moi ? '' : ' (dữ liệu cũ)') : 'chưa có dữ liệu';\n\n    const gasTxt = ctx.ket_luan_gas === 'NGUY_HIEM_VUOT_NGUONG' ? \n    'NGUY HIỂM, vượt ngưỡng ' + GAS_THRESHOLD + '%' :\n    (ctx.ket_luan_gas === 'AN_TOAN' ? 'AN TOÀN' : 'chưa rõ');\n\n    let motion = 'chưa có dữ liệu';\n\n    if (ctx.chuyen_dong.lan_cuoi_cach_day_giay !== null) {\n        motion = ctx.chuyen_dong.co_chuyen_dong_trong_60_giay ?\n        'có chuyển động trong 60 giây qua' : 'không có chuyển động gần đây';\n    }\n\n    return '[Chế độ dự phòng - chatbot AI đang bận]'\n    + 'Nhiệt độ: ' + f(ctx.nhiet_do_C, 'độ C')\n    + ', độ ảm: ' + f(ctx.do_am_phan_tram, '%')\n    + ', khí gas: ' + f(ctx.khi_gas_phan_tram, '%') +  ' ('  + gasTxt + ')'\n    + ', chuyển động: ' + motion\n    + ', đèn: ' + (ctx.den || 'chưa rõ')\n    + ', thiết bị: ' + (ctx.esp32 || 'chưa rõ') + '.';\n}\n\nconst usedFallback = (answer === null);\n\nif (usedFallback)\n{\n    node.warn(note);\n    answer = fallback();\n}\n\n//Thay the dong \"Dang suy nghi\" trong chatlog\nconst chatLog = flow.get('chatLog') || [];\nlet replaced = false;\nfor (let i = chatLog.length - 1; i >= 0; --i)\n{\n    if (chatLog[i].pending)\n    {\n        chatLog[i] = { role: 'bot', text: answer, fallback: usedFallback };\n        replaced = true;\n        break;\n    }\n}\n\nif (!replaced) chatLog.push({ role: 'bot', text: answer, fallback: usedFallback });\nflow.set('chatLog', chatLog);\n\nif (!usedFallback)\n{\n    const h = flow.get('chatHistory') || [];\n    h.push({ role: 'user', text: quest }, {role: 'model', text: answer});\n    while (h.length > 6) h.shift();\n    flow.set('chatHistory', h);\n}\n\nflow.set('chatBusy', null);\nreturn { payload: chatLog.slice() };",
+        "func": "const ctx = msg.ctx || {};\nconst gasLimit = ctx.nguong_gas_nguy_hiem_phan_tram;\nconst quest = msg.question || '';\nlet answer = null;\nlet note = '';\n\nif (msg.error)\n{\n    note = 'Không gọi được Gemini: ' + (msg.error.message || 'lỗi mạng');\n}\nelse if (msg.statusCode === 200) {\n    const parts = msg.payload?.candidates?.[0]?.content?.parts;\n    if (Array.isArray(parts))\n    {\n        answer = parts.map(p => p.text  || '').join('').trim();\n    }\n    if (!answer)\n    {\n        answer = null;\n        note = 'Gemini không trả về nội dung (có thể bị chặn hoặc hết giới hạn token)';\n    }\n}\nelse {\n    const detail = msg.payload?.error?.message || '';\n    note = 'Gemini trả mã lỗi' + msg.statusCode + (detail ? ': ' + detail : '');\n}\n\n//Fallback answer phong khi API bi loi\nfunction fallback()\n{\n    const f = (x, unit) => (x && x.gia_tri !== null) ?\n    x.gia_tri + unit + (x.con_moi ? '' : ' (dữ liệu cũ)') : 'chưa có dữ liệu';\n\n    const gasTxt = ctx.ket_luan_gas === 'NGUY_HIEM_VUOT_NGUONG' ? \n    'NGUY HIỂM, vượt ngưỡng ' + gasLimit + '%' :\n    (ctx.ket_luan_gas === 'AN_TOAN' ? 'AN TOÀN' : 'chưa rõ');\n\n    let motion = 'chưa có dữ liệu';\n\n    if (ctx.chuyen_dong.lan_cuoi_cach_day_giay !== null) {\n        motion = ctx.chuyen_dong.co_chuyen_dong_trong_60_giay ?\n        'có chuyển động trong 60 giây qua' : 'không có chuyển động gần đây';\n    }\n\n    return '[Chế độ dự phòng - chatbot AI đang bận]'\n    + 'Nhiệt độ: ' + f(ctx.nhiet_do_C, 'độ C')\n    + ', độ ảm: ' + f(ctx.do_am_phan_tram, '%')\n    + ', khí gas: ' + f(ctx.khi_gas_phan_tram, '%') +  ' ('  + gasTxt + ')'\n    + ', chuyển động: ' + motion\n    + ', đèn: ' + (ctx.den || 'chưa rõ')\n    + ', thiết bị: ' + (ctx.esp32 || 'chưa rõ') + '.';\n}\n\nconst usedFallback = (answer === null);\n\nif (usedFallback)\n{\n    node.warn(note);\n    answer = fallback();\n}\n\n//Thay the dong \"Dang suy nghi\" trong chatlog\nconst chatLog = flow.get('chatLog') || [];\nlet replaced = false;\nfor (let i = chatLog.length - 1; i >= 0; --i)\n{\n    if (chatLog[i].pending)\n    {\n        chatLog[i] = { role: 'bot', text: answer, fallback: usedFallback };\n        replaced = true;\n        break;\n    }\n}\n\nif (!replaced) chatLog.push({ role: 'bot', text: answer, fallback: usedFallback });\nflow.set('chatLog', chatLog);\n\nif (!usedFallback)\n{\n    const h = flow.get('chatHistory') || [];\n    h.push({ role: 'user', text: quest }, {role: 'model', text: answer});\n    while (h.length > 6) h.shift();\n    flow.set('chatHistory', h);\n}\n\nflow.set('chatBusy', null);\nreturn { payload: chatLog.slice() };",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,

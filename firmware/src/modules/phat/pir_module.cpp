@@ -3,7 +3,7 @@
 #include "config.h"
 #include "core/wifi_mqtt.h"
 
-bool isSecurityArmed = true;
+bool isSecurityArmed = false;
 int lastPirState = LOW;
 
 void cmdPIR(const String& payload){

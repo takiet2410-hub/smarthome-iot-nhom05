@@ -43,3 +43,4 @@
 #define TOPIC_PREFIX        "nhom05/"
 #define MQTT_CLIENT_PREFIX  "esp32-nhom05-"
 #define TOPIC_STATUS        TOPIC_PREFIX "home/status"
+#define TOPIC_SENSOR_GAS_THRESHOLD   "nhom05/home/sensor/gas/threshold"

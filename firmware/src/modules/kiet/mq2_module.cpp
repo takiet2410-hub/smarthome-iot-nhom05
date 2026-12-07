@@ -1,25 +1,37 @@
 #include "mq2_module.h"
 #include <Arduino.h>
-#include "config.h"             // PIN_MQ2_GAS, TOPIC_SENSOR_GAS
-#include "core/wifi_mqtt.h"     // mqttPublish()  (module chi biet "buu dien", khong biet WiFi/TLS)
-
-// ---------- Thang hieu chuan (HIEU CHUAN LAI tren Wokwi: keo ppm toi da, doc "raw") ----------
+#include "config.h"             // PIN_MQ2_GAS, TOPIC_SENSOR_GAS, TOPIC_SENSOR_GAS_THRESHOLD
+#include "core/wifi_mqtt.h"     // mqttPublish(), mqttSubscribe()
+//Thang hieu chuan
 static const int GAS_RAW_MIN = 0;      // gia tri ADC ung voi 0%
-static const int GAS_RAW_MAX = 2730;   // gia tri ADC ung voi 100% (UOC LUONG ban dau)
+static const int GAS_RAW_MAX = 4041;   // gia tri ADC ung voi 100%
 
-// ---------- Nguong canh bao (proposal: > 70%) ----------
-static const int GAS_THRESHOLD_PERCENT = 70;   // vuot qua muc nay -> bat canh bao
-static const int GAS_CLEAR_PERCENT     = 65;   // phai tut xuong <= muc nay moi tat canh bao (chong nhap nhay)
+//  Nguong canh bao (proposal: > 70%) 
+// static const int GAS_THRESHOLD_PERCENT = 70;   // vuot qua muc nay -> bat canh bao
+static int gasThreshold = 70; // Bo const de slider user co the dieu chinh threshold
 
-// ---------- Chu ky ----------
+//  Chu ky 
 static const unsigned long SAMPLE_INTERVAL_MS  = 1000;   // doc cam bien moi 1 giay
 static const unsigned long PUBLISH_INTERVAL_MS = 5000;   // gui dinh ky len MQTT moi 5 giay
 static const int ADC_SAMPLES = 8;                        // lay trung binh 8 mau cho on dinh
 
-// ---------- Trang thai noi bo cua module ----------
+//  Trang thai noi bo cua module 
 static unsigned long lastSample  = 0;
 static unsigned long lastPublish = 0;
 static bool gasAlarm = false;
+
+static void onGasThresholdMessage(const String& payload) {
+  String s = payload;
+  s.trim();
+  if (s.length() == 0) return; //goi tin rong -> bo qua
+  int v = s.toInt();
+  if (v == 0 && s != "0") return; //khong phai so -> bo qua
+  if (v < 0 || v > 100) return; //chi nhan mien 0-100
+  if (v == gasThreshold) return; //khong thay doi -> bo qua
+  Serial.printf("[GAS] Doi nguong canh bao: %d%% -> %d%%\n", gasThreshold, v);
+  gasThreshold = v;
+  lastSample = 0; // reset de doc ngay lap tuc voi nguong moi
+}
 
 // Doc ADC, tra ve phan tram 0-100; rawOut dung de in ra hieu chuan
 static int readGasPercent(int &rawOut) {
@@ -39,6 +51,7 @@ static void publishGas(int pct) {
 
 void mq2Setup() {
   analogSetPinAttenuation(PIN_MQ2_GAS, ADC_11db);   // do duoc den ~3.3V
+  mqttSubscribe(TOPIC_SENSOR_GAS_THRESHOLD, onGasThresholdMessage); //subcribe topic de nhan gia tri thay doi nguong threshold
 }
 
 void mq2Loop() {
@@ -48,18 +61,20 @@ void mq2Loop() {
 
   int raw;
   int pct = readGasPercent(raw);
-  Serial.printf("[GAS] raw=%d | %d%%\n", raw, pct);
+  Serial.printf("[GAS] raw=%d | %d%% | nguong=%d%%\r\n", raw, pct, gasThreshold);
 
   // 1) Xu ly CUC BO: phat hien thay doi trang thai canh bao
-  bool alarmChanged = false;
-  if (!gasAlarm && pct > GAS_THRESHOLD_PERCENT) {
-    gasAlarm = true;
-    alarmChanged = true;
-    Serial.printf("[CANH BAO] Khi gas %d%% vuot nguong %d%%!\n", pct, GAS_THRESHOLD_PERCENT);
-  } else if (gasAlarm && pct <= GAS_CLEAR_PERCENT) {
-    gasAlarm = false;
-    alarmChanged = true;
-    Serial.printf("[GAS] Tro ve an toan (%d%%)\n", pct);
+  bool isAlarm = (pct > gasThreshold);
+  bool alarmChanged = (isAlarm != gasAlarm);
+
+  if (alarmChanged) {
+    gasAlarm = isAlarm;
+    if (gasAlarm) {
+      Serial.printf("[CANH BAO] Khi gas %d%% vuot nguong %d%%!\r\n", pct, gasThreshold);
+    }
+    else {
+      Serial.printf("[GAS] Tro ve an toan (%d%% <= %d%%)\r\n", pct, gasThreshold);
+    }
   }
 
   // 2) Gui len broker: dinh ky 5 giay, HOAC ngay lap tuc khi trang thai canh bao doi
