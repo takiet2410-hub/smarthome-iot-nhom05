@@ -1,0 +1,155 @@
+{
+  "random_forest": {
+    "Sang": {
+      "ty_le_mua_thuc_te": 0.2802,
+      "accuracy": 0.6526,
+      "baseline_luon_doan_khong_mua": 0.7198,
+      "precision": 0.4403,
+      "recall": 0.884,
+      "f1": 0.5878,
+      "roc_auc": 0.7787,
+      "tn_fp_fn_tp": [
+        8459,
+        6577,
+        679,
+        5173
+      ]
+    },
+    "Chieu": {
+      "ty_le_mua_thuc_te": 0.632,
+      "accuracy": 0.7939,
+      "baseline_luon_doan_khong_mua": 0.368,
+      "precision": 0.81,
+      "recall": 0.8803,
+      "f1": 0.8437,
+      "roc_auc": 0.8507,
+      "tn_fp_fn_tp": [
+        4960,
+        2726,
+        1580,
+        11622
+      ]
+    },
+    "Toi": {
+      "ty_le_mua_thuc_te": 0.2827,
+      "accuracy": 0.5681,
+      "baseline_luon_doan_khong_mua": 0.7173,
+      "precision": 0.3846,
+      "recall": 0.8797,
+      "f1": 0.5352,
+      "roc_auc": 0.7196,
+      "tn_fp_fn_tp": [
+        6672,
+        8312,
+        710,
+        5194
+      ]
+    },
+    "Dem": {
+      "ty_le_mua_thuc_te": 0.2068,
+      "accuracy": 0.5145,
+      "baseline_luon_doan_khong_mua": 0.7932,
+      "precision": 0.286,
+      "recall": 0.9002,
+      "f1": 0.4341,
+      "roc_auc": 0.728,
+      "tn_fp_fn_tp": [
+        6858,
+        9710,
+        431,
+        3889
+      ]
+    },
+    "TRUNG_BINH": {
+      "accuracy": 0.6323,
+      "f1": 0.6002
+    }
+  },
+  "logistic_regression": {
+    "Sang": {
+      "ty_le_mua_thuc_te": 0.2802,
+      "accuracy": 0.6786,
+      "baseline_luon_doan_khong_mua": 0.7198,
+      "precision": 0.46,
+      "recall": 0.8452,
+      "f1": 0.5957,
+      "roc_auc": 0.7895,
+      "tn_fp_fn_tp": [
+        9229,
+        5807,
+        906,
+        4946
+      ]
+    },
+    "Chieu": {
+      "ty_le_mua_thuc_te": 0.632,
+      "accuracy": 0.7988,
+      "baseline_luon_doan_khong_mua": 0.368,
+      "precision": 0.8565,
+      "recall": 0.819,
+      "f1": 0.8373,
+      "roc_auc": 0.8594,
+      "tn_fp_fn_tp": [
+        5874,
+        1812,
+        2390,
+        10812
+      ]
+    },
+    "Toi": {
+      "ty_le_mua_thuc_te": 0.2827,
+      "accuracy": 0.6308,
+      "baseline_luon_doan_khong_mua": 0.7173,
+      "precision": 0.4188,
+      "recall": 0.7888,
+      "f1": 0.5471,
+      "roc_auc": 0.7308,
+      "tn_fp_fn_tp": [
+        8520,
+        6464,
+        1247,
+        4657
+      ]
+    },
+    "Dem": {
+      "ty_le_mua_thuc_te": 0.2068,
+      "accuracy": 0.6031,
+      "baseline_luon_doan_khong_mua": 0.7932,
+      "precision": 0.3224,
+      "recall": 0.8343,
+      "f1": 0.4651,
+      "roc_auc": 0.7373,
+      "tn_fp_fn_tp": [
+        8993,
+        7575,
+        716,
+        3604
+      ]
+    },
+    "TRUNG_BINH": {
+      "accuracy": 0.6778,
+      "f1": 0.6113
+    }
+  },
+  "feature_importance": {
+    "month_cos": 0.3929,
+    "humi": 0.1916,
+    "month_sin": 0.1078,
+    "temp": 0.0746,
+    "dtemp_6h": 0.0594,
+    "dhumi_6h": 0.0435,
+    "dtemp_3h": 0.0299,
+    "hour_sin": 0.0259,
+    "hour_cos": 0.0229,
+    "dtemp_1h": 0.0221,
+    "dhumi_3h": 0.0195,
+    "dhumi_1h": 0.0101
+  },
+  "n_train": 83518,
+  "n_test": 20888,
+  "test_period": [
+    "2024-07-13 10:00:00",
+    "2026-11-30 17:00:00"
+  ],
+  "rain_mm_threshold": 0.5
+}

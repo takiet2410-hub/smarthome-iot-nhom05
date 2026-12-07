@@ -27,6 +27,14 @@
         "env": []
     },
     {
+        "id": "3cf57dbe12067768",
+        "type": "tab",
+        "label": "DUBAO-AI",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "e856056180b5bda3",
         "type": "ui-base",
         "name": "My Dashboard",
@@ -428,37 +436,6 @@
         "groupType": "default",
         "keepLoaded": false,
         "tab": ""
-    },
-    {
-        "id": "7b0e5d739fb80d10",
-        "type": "mqtt-broker",
-        "name": "",
-        "broker": "mqtt-dashboard.com",
-        "port": 1883,
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": 4,
-        "keepalive": 60,
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthRetain": "false",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closeRetain": "false",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willRetain": "false",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
     },
     {
         "id": "ed910b7059df4660",
@@ -971,102 +948,6 @@
         "wires": [
             []
         ]
-    },
-    {
-        "id": "c5db16644883af54",
-        "type": "ui-text",
-        "z": "fb7c89d7f2eeb81a",
-        "group": "10b3452bfb0515a1",
-        "order": 1,
-        "width": "6",
-        "height": "1",
-        "name": "dubao-ai",
-        "label": "Sáng (06-12h)",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "Không mưa - 82%",
-        "valueType": "str",
-        "x": 320,
-        "y": 660,
-        "wires": []
-    },
-    {
-        "id": "d0d02d41ce67a853",
-        "type": "ui-text",
-        "z": "fb7c89d7f2eeb81a",
-        "group": "10b3452bfb0515a1",
-        "order": 2,
-        "width": "6",
-        "height": "1",
-        "name": "dubao-ai",
-        "label": "Chiều (12-18h)",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "Mưa - 76%",
-        "valueType": "str",
-        "x": 320,
-        "y": 700,
-        "wires": []
-    },
-    {
-        "id": "d5dcc4e5e127ccd7",
-        "type": "ui-text",
-        "z": "fb7c89d7f2eeb81a",
-        "group": "10b3452bfb0515a1",
-        "order": 3,
-        "width": "6",
-        "height": "1",
-        "name": "dubao-ai",
-        "label": "Tối (18-24h)",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "Mưa - 58%",
-        "valueType": "str",
-        "x": 320,
-        "y": 740,
-        "wires": []
-    },
-    {
-        "id": "6e0c20fbb815742e",
-        "type": "ui-text",
-        "z": "fb7c89d7f2eeb81a",
-        "group": "10b3452bfb0515a1",
-        "order": 4,
-        "width": "6",
-        "height": "1",
-        "name": "dubao-ai",
-        "label": "Đêm (00-06h)",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "",
-        "value": "Không mưa - 36%",
-        "valueType": "str",
-        "x": 320,
-        "y": 780,
-        "wires": []
     },
     {
         "id": "e88e7b848aac1fd8",
@@ -2443,7 +2324,7 @@
         "type": "function",
         "z": "09caf1d7016b1f79",
         "name": "ghep_prompt",
-        "func": "//output 4 cong la 1 mang []:\n//// 4 dau ra cho 4 node: [0] http request | [1] khung chat | [2] xoa o nhap | [3] di thang toi xu-ly-tra-loi (khi loi som)\n\nconst MODEL = env.get('GEMINI_MODEL') || 'gemini-2.5-flash';\nconst API_KEY = env.get('GEMINI_API_KEY');\nconst thSlider = Number(global.get('gasThreshold'));   // nguong do slider dat lay tu global\nconst GAS_THRESHOLD = Number.isFinite(thSlider) ? thSlider : 70;   // neu chua keo slider thi mac dinh 70\nconst STALE_MS = 60000;      // du lieu cu hon 60 giay = khong con moi\n\nconst MIN_GAP_MS = 3000; //Thoi gian gap giua 2 cau hoi\nconst BUSY_MS = 25000;           // coi cau truoc la \"treo\" neu qua 25 giay\nconst MAX_QUESTION = 300;\nconst MAX_LOG = 20;\n\nconst now = Date.now();\nlet quest = String(msg.payload === undefined || msg.payload === null ? '' : msg.payload).trim();\n\nif (!quest) return null; // return [null, null, null, null]; tuong duong dung han luong, khong gui bat ky goi tin nao ra 4 cong\n\nif (quest.length > MAX_QUESTION) quest = quest.slice(0, MAX_QUESTION);\n\nconst chatLog = flow.get('chatLog') || [];\nconst clearBox = {payload: ''};\n\n//logic chan khi dang xu ly prompt hoac hoi lien tiep qua nhanh\nconst busyAt = flow.get('chatBusy');\nconst lastAt = flow.get('chatLastAt') || 0;\nif ((busyAt && now - busyAt < BUSY_MS) || now - lastAt < MIN_GAP_MS)\n{\n    const view = chatLog.concat([{ role: 'bot', text: 'Mình đang bận trả lời câu trước, bạn đợi vài giây rồi hỏi tiếp nhé.' }]);\n    return [null, { payload: view }, null, null];\n}\n// tach ra 1 mang view rieng khong anh huong toi chatlog de hien thi tin nhan.\n\n//Dung` context tu bo nho system flow \n\nconst sys = flow.get('sys') || {};\n\nfunction pack(x) {\n    if (!x) return {gia_tri: null, cach_day_giay: null, con_moi: false};\n    const age = now - x.t;\n    return {gia_tri: x.v, cach_day_giay: Math.round(age / 1000), con_moi: age <= STALE_MS}\n}\n\nconst gas = pack(sys.gas);\nlet ketLuanGas = 'KHONG_CO_DU_LIEU_MOI';\nif (gas.con_moi && typeof gas.gia_tri === 'number')\n{\n    ketLuanGas = gas.gia_tri > GAS_THRESHOLD ? 'NGUY_HIEM_VUOT_NGUONG' : 'AN_TOAN';\n}\n\nconst motionAge = sys.motionLast ? now - sys.motionLast : null;\n\n//tong hop cac context lay tu sys trong bo nho flow\nconst ctx = {\n    gio_viet_nam: new Date(now + 7*3600*1000).toISOString().replace('T', ' ').slice(0,19),\n    esp32: sys.online ? sys.online.v : 'chua_ro',\n    nhiet_do_C: pack(sys.temp),\n    do_am_phan_tram: pack(sys.humi),\n    khi_gas_phan_tram: gas,\n    nguong_gas_nguy_hiem_phan_tram: GAS_THRESHOLD,\n    ket_luan_gas: ketLuanGas,\n    chuyen_dong: {\n        lan_cuoi_cach_day_giay: motionAge === null ? null : Math.round(motionAge / 1000),\n        co_chuyen_dong_trong_60_giay: motionAge !==  null && motionAge <= STALE_MS\n    },\n    den: sys.light ? (sys.light.v === 'ON' ? 'BAT' : 'TAT') : null\n};\n\n//Cap nhat khung chat\n\nchatLog.push({ role: 'user', text: quest });\nchatLog.push({ role: 'bot', text: 'Đang suy nghĩ...', pending: true });\nwhile (chatLog.length > MAX_LOG) chatLog.shift();\n// tai day push luon ca doan chat Dang suy nghi, kem theo do la key pending = true\n// muc dich la de khi co dap an gui ve, chi can tim dung phan tu co pending va ghi de len.\n\n\nflow.set('chatLog', chatLog);\nflow.set('chatBusy', now);\nflow.set('chatLastAt', now);\nconst  uiMsg = { payload: chatLog.slice() };\n//.slice() tạo ra 1 copy, tranh viec tro cung 1 vung nho\n\nmsg.question = quest;\nmsg.ctx = ctx;\n\nif (!API_KEY) {\n    msg.error = { message: 'Chưa cấu hình biến môi trường GEMINI_API_KEY' };\n    return [null, uiMsg, clearBox, msg];\n}\n\n\n//Cau prompt\nconst sysText = [\n    'Bạn là trợ lý của hệ thống nhà thông minh Nhóm 05 (ESP32 với cảm biến nhiệt độ - độ ẩm, khí gas, chuyển động và đèn).',\n    'Quy tắc:',\n    '1. Chỉ trả lời dựa trên \"DỮ LIỆU HỆ THỐNG\" bên dưới. Tuyệt đối không bịa số liệu.',\n    '2. Nếu một giá trị là null hoặc \"con_moi\" là false, hãy nói rõ là chưa có dữ liệu mới và nêu dữ liệu cũ (nếu có).',\n    '3. Khi nói về độ an toàn, dùng trường \"ket_luan_gas\" đã được tính sẵn, không tự tính lại ngưỡng.',\n    '4. Trả lời bằng tiếng Việt, ngắn gọn 1-3 câu, giọng thân thiện, không dùng markdown, danh sách hay emoji.',\n    '5. Nếu người dùng hỏi điều không liên quan đến ngôi nhà, từ chối nhẹ nhàng và gợi ý họ hỏi về nhà.',\n    '',\n    'DỮ LIỆU HỆ THỐNG HIỆN TẠI (JSON):',\n    JSON.stringify(ctx) // dua ve string de api gemini doc duoc\n].join('\\n'); // dung de noi cac phan tu ben trong sysText thanh 1 string duy nhat, cach nhau bang \\n\n\n// Lấy lịch sử các cặp hội thoại đã hoàn tất (role: 'user' và 'model') để Gemini nhớ ngữ cảnh.\n// Lưu ý: Lệnh flow.set('chatHistory') nằm ở node xử lý phản hồi phía sau http request,\n// chỉ lưu sau khi Gemini trả lời thành công để tránh làm lệch cặp user-model nếu API lỗi.\nconst history = flow.get('chatHistory') || [];\n// vd: mang history se luu (truoc khi chay .map())\n/*\n[\n  { role: 'user',  text: 'Nhiệt độ phòng bao nhiêu?' },\n  { role: 'model', text: 'Nhiệt độ hiện tại là 29.5 độ C.' }\n]\n*/\n\n\n//chuyen doi dinh dang tung tin nhan luu trong mang history sang dang JSON cho gemini API doc contents\n//.map duyet tung phan tu ll tu dau -> cuoi, ap dung cong thuc bien doi len tung phan tu \"h\" trong history -> mang moi\nconst contents = history.map(h => ({ role: h.role,   parts: [{text: h.text}] }) );\n//gemini api khong cho phep text ngang hang voi role\n// phai goi text vao trong 1 mang ten la parts, vd (sau khi chay .map()):\n/*\n[\n  { role: 'user',  parts: [{ text: 'Nhiệt độ phòng bao nhiêu?' }] },\n  { role: 'model', parts: [{ text: 'Nhiệt độ hiện tại là 29.5 độ C.' }] }\n]\n*/\n\n/*\nconst contents = [];\nfor (const h of history) {\n    contents.push({\n        role: h.role,\n        parts: [{ text: h.text }] //key là parts, value là 1 mảng có 1 object {text: h.text}\n    });\n}\n*/\n\n//day cau hoi vua hoi vao contents\ncontents.push({ role: 'user', parts: [{ text: quest}] });\n\n//cau hinh yeu cau goi API\nmsg.url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent'; //dia chi may chu nhan tin\nmsg.headers = {'Content-Type':  'application/json', 'x-goog-api-key': API_KEY}; //khai bao dinh dang chuan HTTP + key\nmsg.payload = {\n    system_instruction: { parts: [{ text: sysText}] }, //huong dan cho model\n    contents: contents, //mang cuoc tro chuyen\n    generationConfig: {temperature: 0.2, maxOutputTokens: 1024} //0.2 do sang tao thap\n}; //thong tin gui len gemini cho ham :generateContent\nreturn [msg, uiMsg, clearBox, null];",
+        "func": "//output 4 cong la 1 mang []:\n//// 4 dau ra cho 4 node: [0] http request | [1] khung chat | [2] xoa o nhap | [3] di thang toi xu-ly-tra-loi (khi loi som)\n\nconst MODEL = env.get('GEMINI_MODEL') || 'gemini-2.5-flash';\nconst API_KEY = env.get('GEMINI_API_KEY');\nconst thSlider = Number(global.get('gasThreshold'));   // nguong do slider dat lay tu global\nconst GAS_THRESHOLD = Number.isFinite(thSlider) ? thSlider : 70;   // neu chua keo slider thi mac dinh 70\nconst STALE_MS = 60000;      // du lieu cu hon 60 giay = khong con moi\n\nconst MIN_GAP_MS = 3000; //Thoi gian gap giua 2 cau hoi\nconst BUSY_MS = 25000;           // coi cau truoc la \"treo\" neu qua 25 giay\nconst MAX_QUESTION = 300;\nconst MAX_LOG = 20;\n\nconst now = Date.now();\nlet quest = String(msg.payload === undefined || msg.payload === null ? '' : msg.payload).trim();\n\nif (!quest) return null; // return [null, null, null, null]; tuong duong dung han luong, khong gui bat ky goi tin nao ra 4 cong\n\nif (quest.length > MAX_QUESTION) quest = quest.slice(0, MAX_QUESTION);\n\nconst chatLog = flow.get('chatLog') || [];\nconst clearBox = {payload: ''};\n\n//logic chan khi dang xu ly prompt hoac hoi lien tiep qua nhanh\nconst busyAt = flow.get('chatBusy');\nconst lastAt = flow.get('chatLastAt') || 0;\nif ((busyAt && now - busyAt < BUSY_MS) || now - lastAt < MIN_GAP_MS)\n{\n    const view = chatLog.concat([{ role: 'bot', text: 'Mình đang bận trả lời câu trước, bạn đợi vài giây rồi hỏi tiếp nhé.' }]);\n    return [null, { payload: view }, null, null];\n}\n// tach ra 1 mang view rieng khong anh huong toi chatlog de hien thi tin nhan.\n\n//Dung` context tu bo nho system flow \n\nconst sys = flow.get('sys') || {};\n\nfunction pack(x) {\n    if (!x) return {gia_tri: null, cach_day_giay: null, con_moi: false};\n    const age = now - x.t;\n    return {gia_tri: x.v, cach_day_giay: Math.round(age / 1000), con_moi: age <= STALE_MS}\n}\n\nconst gas = pack(sys.gas);\nlet ketLuanGas = 'KHONG_CO_DU_LIEU_MOI';\nif (gas.con_moi && typeof gas.gia_tri === 'number')\n{\n    ketLuanGas = gas.gia_tri > GAS_THRESHOLD ? 'NGUY_HIEM_VUOT_NGUONG' : 'AN_TOAN';\n}\n\nconst motionAge = sys.motionLast ? now - sys.motionLast : null;\n\n//tong hop cac context lay tu sys trong bo nho flow\nconst ctx = {\n    gio_viet_nam: new Date(now + 7*3600*1000).toISOString().replace('T', ' ').slice(0,19),\n    esp32: sys.online ? sys.online.v : 'chua_ro',\n    nhiet_do_C: pack(sys.temp),\n    do_am_phan_tram: pack(sys.humi),\n    khi_gas_phan_tram: gas,\n    nguong_gas_nguy_hiem_phan_tram: GAS_THRESHOLD,\n    ket_luan_gas: ketLuanGas,\n    chuyen_dong: {\n        lan_cuoi_cach_day_giay: motionAge === null ? null : Math.round(motionAge / 1000),\n        co_chuyen_dong_trong_60_giay: motionAge !==  null && motionAge <= STALE_MS\n    },\n    den: sys.light ? (sys.light.v === 'ON' ? 'BAT' : 'TAT') : null\n};\nconst rf = global.get('rainForecast');\nctx.du_bao_mua = rf && rf.ok ? rf.du_bao.map(s => ({ khung: s.nhan + ' ' + s.ngay, mua: s.mua, xac_suat: s.xac_suat })) : null;\n//Cap nhat khung chat\n\nchatLog.push({ role: 'user', text: quest });\nchatLog.push({ role: 'bot', text: 'Đang suy nghĩ...', pending: true });\nwhile (chatLog.length > MAX_LOG) chatLog.shift();\n// tai day push luon ca doan chat Dang suy nghi, kem theo do la key pending = true\n// muc dich la de khi co dap an gui ve, chi can tim dung phan tu co pending va ghi de len.\n\n\nflow.set('chatLog', chatLog);\nflow.set('chatBusy', now);\nflow.set('chatLastAt', now);\nconst  uiMsg = { payload: chatLog.slice() };\n//.slice() tạo ra 1 copy, tranh viec tro cung 1 vung nho\n\nmsg.question = quest;\nmsg.ctx = ctx;\n\nif (!API_KEY) {\n    msg.error = { message: 'Chưa cấu hình biến môi trường GEMINI_API_KEY' };\n    return [null, uiMsg, clearBox, msg];\n}\n\n\n//Cau prompt\nconst sysText = [\n    'Bạn là trợ lý của hệ thống nhà thông minh Nhóm 05 (ESP32 với cảm biến nhiệt độ - độ ẩm, khí gas, chuyển động và đèn).',\n    'Quy tắc:',\n    '1. Chỉ trả lời dựa trên \"DỮ LIỆU HỆ THỐNG\" bên dưới. Tuyệt đối không bịa số liệu.',\n    '2. Nếu một giá trị là null hoặc \"con_moi\" là false, hãy nói rõ là chưa có dữ liệu mới và nêu dữ liệu cũ (nếu có).',\n    '3. Khi nói về độ an toàn, dùng trường \"ket_luan_gas\" đã được tính sẵn, không tự tính lại ngưỡng.',\n    '4. Trả lời bằng tiếng Việt, ngắn gọn 1-3 câu, giọng thân thiện, không dùng markdown, danh sách hay emoji.',\n    '5. Nếu người dùng hỏi điều không liên quan đến ngôi nhà, từ chối nhẹ nhàng và gợi ý họ hỏi về nhà.',\n    '',\n    'DỮ LIỆU HỆ THỐNG HIỆN TẠI (JSON):',\n    JSON.stringify(ctx) // dua ve string de api gemini doc duoc\n].join('\\n'); // dung de noi cac phan tu ben trong sysText thanh 1 string duy nhat, cach nhau bang \\n\n\n// Lấy lịch sử các cặp hội thoại đã hoàn tất (role: 'user' và 'model') để Gemini nhớ ngữ cảnh.\n// Lưu ý: Lệnh flow.set('chatHistory') nằm ở node xử lý phản hồi phía sau http request,\n// chỉ lưu sau khi Gemini trả lời thành công để tránh làm lệch cặp user-model nếu API lỗi.\nconst history = flow.get('chatHistory') || [];\n// vd: mang history se luu (truoc khi chay .map())\n/*\n[\n  { role: 'user',  text: 'Nhiệt độ phòng bao nhiêu?' },\n  { role: 'model', text: 'Nhiệt độ hiện tại là 29.5 độ C.' }\n]\n*/\n\n\n//chuyen doi dinh dang tung tin nhan luu trong mang history sang dang JSON cho gemini API doc contents\n//.map duyet tung phan tu ll tu dau -> cuoi, ap dung cong thuc bien doi len tung phan tu \"h\" trong history -> mang moi\nconst contents = history.map(h => ({ role: h.role,   parts: [{text: h.text}] }) );\n//gemini api khong cho phep text ngang hang voi role\n// phai goi text vao trong 1 mang ten la parts, vd (sau khi chay .map()):\n/*\n[\n  { role: 'user',  parts: [{ text: 'Nhiệt độ phòng bao nhiêu?' }] },\n  { role: 'model', parts: [{ text: 'Nhiệt độ hiện tại là 29.5 độ C.' }] }\n]\n*/\n\n/*\nconst contents = [];\nfor (const h of history) {\n    contents.push({\n        role: h.role,\n        parts: [{ text: h.text }] //key là parts, value là 1 mảng có 1 object {text: h.text}\n    });\n}\n*/\n\n//day cau hoi vua hoi vao contents\ncontents.push({ role: 'user', parts: [{ text: quest}] });\n\n//cau hinh yeu cau goi API\nmsg.url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent'; //dia chi may chu nhan tin\nmsg.headers = {'Content-Type':  'application/json', 'x-goog-api-key': API_KEY}; //khai bao dinh dang chuan HTTP + key\nmsg.payload = {\n    system_instruction: { parts: [{ text: sysText}] }, //huong dan cho model\n    contents: contents, //mang cuoc tro chuyen\n    generationConfig: {temperature: 0.2, maxOutputTokens: 1024} //0.2 do sang tao thap\n}; //thong tin gui len gemini cho ham :generateContent\nreturn [msg, uiMsg, clearBox, null];",
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
@@ -2551,6 +2432,192 @@
         "y": 540,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "d31057aac9b39377",
+        "type": "inject",
+        "z": "3cf57dbe12067768",
+        "name": "injectDubao",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 450,
+        "y": 520,
+        "wires": [
+            [
+                "5a024a928c3f5721"
+            ]
+        ]
+    },
+    {
+        "id": "5a024a928c3f5721",
+        "type": "function",
+        "z": "3cf57dbe12067768",
+        "name": "chuan_bi_truy_van",
+        "func": "//Tao yeu cau lay ban ghi DHT22 tu SUPABASE\n//function co 2 dau ra\n// 1 -> http request de lay supabase, 2 -> dinh dang du bao\nconst SUPABASE_URL = env.get('SUPABASE_URL');\nconst SUPABASE_KEY = env.get('SUPABASE_SERVICE_KEY');\n\nif (!SUPABASE_URL || !SUPABASE_KEY) {\n    node.warn('Thiếu SUPABASE_URL hoặc SUPABASE_KEY trong biến môi trường');\n    msg.error = { message: 'Chưa cấu hình SUPABASE_URL / SUPABASE_KEY' };\n    return [null, msg];\n}\n\nmsg.method = 'GET';\nmsg.url = SUPABASE_URL.replace(/\\/+$/, '')\n        + '/rest/v1/dht22_logs'\n        + '?select=temp,humi,created_at'\n        + '&order=created_at.desc'\n        + '&limit=500';\n\nmsg.headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer' + SUPABASE_KEY};\nmsg.payload = '';\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 520,
+        "wires": [
+            [
+                "78c93a6eda8505c2"
+            ],
+            [
+                "10907948f8b07208"
+            ]
+        ]
+    },
+    {
+        "id": "78c93a6eda8505c2",
+        "type": "http request",
+        "z": "3cf57dbe12067768",
+        "name": "\"Supabase GET dht22\"",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 890,
+        "y": 500,
+        "wires": [
+            [
+                "1731278d02b3ec9a"
+            ]
+        ]
+    },
+    {
+        "id": "1731278d02b3ec9a",
+        "type": "function",
+        "z": "3cf57dbe12067768",
+        "name": "ghep_yeu_cau_flask",
+        "func": "//Nhan danh sach ban ghi tu Supabase -> ghep yeu cau -> gui toi microservice Flask\n//2 dau ra: 1->http request (POST Flask), 2-> dinh dang du bao khi loi\nconst FLASK_URL = (env.get('AI_SERVICE_URL') || 'http://127.0.0.1:5000').replace(/\\/+$/, '');\n\n//Khong nhan duoc du lieu tu supabase\nif (msg.statusCode !== 200 || !Array.isArray(msg.payload)) {\n    const detail = (msg.payload && (msg.payload.message || msg.payload.error)) || '';\n    msg.error = { message: 'Supabase trả mã ' + msg.statusCode + (detail ? ': ' + detail : '') };\n    return [null, msg];\n}\n\nconst rows = msg.payload\nif (rows.length === 0) {\n    msg.error = { message: 'Bảng dht22_logs chưa có dữ liệu. Hãy chạy ESP32/Wokwi để ghi dữ liệu trước.' };\n    return [null, msg];\n}\n\nconst latest = rows[0]; //Ban ghi moi nhat (sap xep theo giam dan)\nmsg.latest = latest; //luu lai trong goi tin msg de tinh du lieu \"cu~ bao lau\"\n\nmsg.method = 'POST';\nmsg.url = FLASK_URL + '/predict';\nmsg.headers = { 'Content-Type': 'application/json' };\nmsg.payload = {\n    temp: latest.temp,\n    humi: latest.humi,\n    reading_time: latest.created_at,       // thoi diem do cua ban ghi moi nhat\n    timestamp: new Date().toISOString(),   // \"bây giờ\": thời điểm dự báo\n    history: rows.map(r => ({ t: r.created_at, temp: r.temp, humi: r.humi }))\n};\nreturn [msg, null];\n\n\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 500,
+        "wires": [
+            [
+                "a8b6d5db457bf368"
+            ],
+            [
+                "10907948f8b07208"
+            ]
+        ]
+    },
+    {
+        "id": "a8b6d5db457bf368",
+        "type": "http request",
+        "z": "3cf57dbe12067768",
+        "name": "\"Flask /predict POST\"",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1440,
+        "y": 500,
+        "wires": [
+            [
+                "10907948f8b07208"
+            ]
+        ]
+    },
+    {
+        "id": "10907948f8b07208",
+        "type": "function",
+        "z": "3cf57dbe12067768",
+        "name": "dinh_dang_du_bao",
+        "func": "//nhan ket qua tu Flask -> tao du lieu cho the du bao\n// luu ban du bao vao global.rainForecast de chatbot va email doc duoc\n\nconst fail = (text) => {\n    msg.payload = { ok: false, thong_bao: text };\n    return msg;// KHÔNG ghi đè global.rainForecast: giữ lại bản dự báo tốt gần nhất\n};\n\n\nif (msg.error) {\n    return fail('Không lấy được dự báo: ' + (msg.error.message || 'lỗi không rõ'));\n}\nconst res = msg.payload;\nif (msg.statusCode !== 200 || !res || !Array.isArray(res.du_bao)) {\n    const detail = res && res.loi ? res.loi : ('mã ' + msg.statusCode);\n    return fail('Dịch vụ AI trả lỗi: ' + detail);\n}\n\nconst out = Object.assign({ ok: true }, res);\nout.cap_nhat_luc = new Date().toISOString();\nif (msg.latest && msg.latest.created_at) {\n    out.tuoi_du_lieu_phut = Math.max(0, Math.round((Date.now() - new Date(msg.latest.created_at).getTime()) / 60000));\n}\n\nglobal.set('rainForecast', out);// dùng chung toàn Node-RED\nmsg.payload = out;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1430,
+        "y": 580,
+        "wires": [
+            [
+                "8efacd59ead588a7"
+            ]
+        ]
+    },
+    {
+        "id": "8efacd59ead588a7",
+        "type": "ui-template",
+        "z": "3cf57dbe12067768",
+        "group": "10b3452bfb0515a1",
+        "page": "",
+        "ui": "",
+        "name": "the-du-bao",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"rf-wrap\">\n    <div v-if=\"!msg || !msg.payload\" class=\"rf-info\">Đang tải dự báo...</div>\n    <div v-else-if=\"!msg.payload.ok\" class=\"rf-error\">⚠ {{ msg.payload.thong_bao }}</div>\n    <div v-else>\n      <div class=\"rf-grid\">\n        <div v-for=\"s in msg.payload.du_bao\" :key=\"s.khung\" :class=\"['rf-card', s.mua ? 'rain' : 'dry']\">\n          <div class=\"rf-title\">{{ s.nhan }} <small>({{ s.gio }}h)</small></div>\n          <div class=\"rf-day\">{{ s.ngay }}</div>\n          <div class=\"rf-icon\">{{ s.mua ? '🌧' : '☀' }}</div>\n          <div class=\"rf-label\">{{ s.mua ? 'Mưa' : 'Không mưa' }}</div>\n          <div class=\"rf-prob\">Xác suất mưa: {{ Math.round(s.xac_suat * 100) }}%</div>\n          <div class=\"rf-bar\"><div class=\"rf-fill\" :style=\"{ width: Math.round(s.xac_suat * 100) + '%' }\"></div></div>\n        </div>\n      </div>\n      <div class=\"rf-note\">\n        Dữ liệu cảm biến: {{ msg.payload.dau_vao.temp }}°C, {{ msg.payload.dau_vao.humi }}%\n        <span v-if=\"msg.payload.tuoi_du_lieu_phut !== undefined\"> (đo cách đây {{ msg.payload.tuoi_du_lieu_phut }} phút)</span>\n        • Mô hình: {{ msg.payload.model }}\n        <div v-if=\"msg.payload.lich_su !== 'day_du'\" class=\"rf-warn\">\n          ⚠ Thiếu dữ liệu lịch sử 1-6 giờ trước nên các đặc trưng \"mức thay đổi\" tạm coi như bằng 0.\n        </div>\n        <div v-if=\"msg.payload.tuoi_du_lieu_phut > 60\" class=\"rf-warn\">\n          ⚠ Dữ liệu cảm biến đã cũ (hơn 60 phút), dự báo có thể không phản ánh hiện tại.\n        </div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<style>\n.rf-wrap { padding: 8px; }\n.rf-info { opacity: 0.6; font-style: italic; }\n.rf-error { color: rgb(var(--v-theme-error)); }\n.rf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }\n.rf-card { border-radius: 12px; padding: 10px; text-align: center; border: 1px solid rgba(128, 128, 128, 0.35); }\n.rf-card.rain { border-color: rgb(var(--v-theme-primary)); background: rgba(33, 150, 243, 0.12); }\n.rf-card.dry { border-color: rgba(255, 152, 0, 0.8); background: rgba(255, 193, 7, 0.10); }\n.rf-title { font-weight: 600; }\n.rf-day { font-size: 0.8em; opacity: 0.7; }\n.rf-icon { font-size: 2.2em; line-height: 1.3; }\n.rf-label { font-weight: 600; }\n.rf-prob { font-size: 0.85em; margin: 4px 0; }\n.rf-bar { height: 6px; border-radius: 3px; background: rgba(128, 128, 128, 0.25); overflow: hidden; }\n.rf-fill { height: 100%; background: rgb(var(--v-theme-primary)); }\n.rf-note { margin-top: 10px; font-size: 0.8em; opacity: 0.85; }\n.rf-warn { margin-top: 4px; color: rgb(255, 152, 0); }\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1670,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "99415e91c204c22f",
+        "type": "catch",
+        "z": "3cf57dbe12067768",
+        "name": "",
+        "scope": [
+            "78c93a6eda8505c2",
+            "a8b6d5db457bf368"
+        ],
+        "uncaught": false,
+        "x": 1130,
+        "y": 640,
+        "wires": [
+            [
+                "10907948f8b07208"
+            ]
         ]
     }
 ]
