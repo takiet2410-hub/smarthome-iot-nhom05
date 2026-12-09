@@ -34,3 +34,7 @@ ai-service/data/raw/
 Thumbs.db
 .idea/
 .vscode/
+
+# Report requirements & LaTeX template (local)
+docs/TCTA_YÊU CẦU BÁO CÁO CUỐI KỲ.pdf
+docs/template latex/
