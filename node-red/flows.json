@@ -1251,14 +1251,14 @@
         "id": "8955a7e58391275e",
         "type": "e-mail",
         "z": "fb7c89d7f2eeb81a",
-        "server": "smtp.gmail.com",
+        "server": "${SMTP_HOST}",
         "port": "465",
         "authtype": "BASIC",
         "saslformat": true,
         "token": "oauth2Response.access_token",
         "secure": true,
         "tls": true,
-        "name": "nguyentienphat061105@gmail.com",
+        "name": "",
         "dname": "SmartHome",
         "x": 1470,
         "y": 840,
@@ -1269,7 +1269,7 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "function 3",
-        "func": "msg.topic = \"[SmartHome Nhóm 05] Test Cảnh Báo An Ninh\";\n\nconst now = new Date().toLocaleString(\"vi-VN\");\nmsg.payload = `Hệ thống SmartHome hoạt động bình thường.\\nThời gian kiểm tra: ${now}`;\n\nreturn msg;",
+        "func": "const targetEmail = flow.get(\"weatherEmail\");\nif (!targetEmail) {\n    node.warn(\"Chưa có Gmail nào được kết nối để nhận dự báo thời tiết!\");\n    return null;\n}\nmsg.to = targetEmail;\nmsg.from = '\"SmartHome Nhóm 05\" <nguyentienphat0611052@gmail.com>';\n\nconst forecast = global.get(\"rainForecast\");\nconst nowStr = new Date().toLocaleString(\"vi-VN\", { timeZone: \"Asia/Ho_Chi_Minh\" });\n\nmsg.topic = `[SmartHome Nhóm 05] Bản tin Thời tiết & Môi trường (${new Date().toLocaleDateString(\"vi-VN\")})`;\n\n// 1. Trường hợp luồng AI dự báo của Kiệt chưa chạy hoặc chưa có dữ liệu\nif (!forecast) {\n    msg.payload =\n        `Xin chào,\\n\\n` +\n        `Báo cáo định kỳ hệ thống SmartHome lúc ${nowStr}:\\n` +\n        `⚠️ Chưa có dữ liệu nhiệt độ, độ ẩm và dự báo thời tiết từ mô hình AI.\\n` +\n        `Vui lòng kiểm tra kết nối cảm biến DHT22 hoặc dịch vụ dự báo.`;\n    return msg;\n}\n\n// 2. Trường hợp dịch vụ AI trả về lỗi (ok === false)\nif (!forecast.ok) {\n    msg.payload =\n        `Xin chào,\\n\\n` +\n        `Báo cáo định kỳ hệ thống SmartHome lúc ${nowStr}:\\n` +\n        `⚠️ Không thể lấy dự báo thời tiết AI: ${forecast.thong_bao || \"Lỗi không xác định\"}`;\n    return msg;\n}\n\n// 3. Trường hợp có đủ dữ liệu hợp lệ (ok === true)\nconst temp = forecast.dau_vao?.temp ?? \"N/A\";\nconst humi = forecast.dau_vao?.humi ?? \"N/A\";\nconst ageNote = (forecast.tuoi_du_lieu_phut !== undefined)\n    ? ` (đo cách đây ${forecast.tuoi_du_lieu_phut} phút)`\n    : \"\";\n\n// Định dạng danh sách 4 khung giờ dự báo giống hệt thẻ giao diện của Kiệt\nconst slots = Array.isArray(forecast.du_bao) ? forecast.du_bao : [];\nconst forecastLines = slots.map(s => {\n    const icon = s.mua ? \"🌧️\" : \"☀️\";\n    const status = s.mua ? \"Mưa\" : \"Không mưa\";\n    const prob = Math.round((Number(s.xac_suat) || 0) * 100);\n    return `  • ${s.nhan} (${s.gio}h - ${s.ngay}): ${icon} ${status} — Xác suất mưa: ${prob}%`;\n}).join(\"\\n\");\n\n// Gom các cảnh báo chất lượng dữ liệu (nếu có)\nlet warnings = [];\nif (forecast.lich_su && forecast.lich_su !== \"day_du\") {\n    warnings.push(\"⚠️ Thiếu dữ liệu lịch sử 1-6 giờ trước nên mức thay đổi tạm coi bằng 0.\");\n}\nif (Number(forecast.tuoi_du_lieu_phut) > 60) {\n    warnings.push(\"⚠️ Dữ liệu cảm biến đã cũ (hơn 60 phút), dự báo có thể không phản ánh chính xác hiện tại.\");\n}\nconst warningBlock = warnings.length > 0 ? `\\nLưu ý dữ liệu:\\n${warnings.join(\"\\n\")}\\n` : \"\";\n\nmsg.payload =\n    `Xin chào,\\n\\n` +\n    `Dưới đây là bản tin môi trường và dự báo thời tiết 24 giờ tới từ hệ thống SmartHome Nhóm 05 (cập nhật lúc ${nowStr}):\\n\\n` +\n    `🌡️ THÔNG SỐ CẢM BIẾN GẦN NHẤT (DHT22):\\n` +\n    `  • Nhiệt độ: ${temp}°C\\n` +\n    `  • Độ ẩm: ${humi}%${ageNote}\\n\\n` +\n    `🌦️ DỰ BÁO MƯA 24 GIỜ TỚI (Mô hình: ${forecast.model || \"AI\"}):\\n` +\n    `${forecastLines || \"  • Chưa có chi tiết khung giờ.\"}\\n` +\n    `${warningBlock}\\n` +\n    `---\\n` +\n    `Hệ thống Nhà thông minh IoT - Nhóm 05`;\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1288,7 +1288,6 @@
         "id": "e88ad97daf70a0c1",
         "type": "inject",
         "z": "fb7c89d7f2eeb81a",
-        "d": true,
         "name": "daily-8:00",
         "props": [
             {
@@ -1323,7 +1322,7 @@
         "haserroroutput": false,
         "outputs": 1,
         "x": 1290,
-        "y": 940,
+        "y": 1020,
         "wires": [
             [
                 "2efbc20811df373f"
@@ -1335,15 +1334,15 @@
         "type": "debug",
         "z": "fb7c89d7f2eeb81a",
         "name": "debug 4",
-        "active": false,
+        "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1480,
-        "y": 940,
+        "x": 1540,
+        "y": 1020,
         "wires": []
     },
     {
@@ -1358,11 +1357,11 @@
         "inputs": 0,
         "handleallupdates": false,
         "handleprocessupdates": false,
-        "x": 1290,
-        "y": 1000,
+        "x": 850,
+        "y": 920,
         "wires": [
             [
-                "2efbc20811df373f"
+                "4ca0056e27521c32"
             ],
             []
         ]
@@ -1372,7 +1371,7 @@
         "type": "function",
         "z": "fb7c89d7f2eeb81a",
         "name": "function 4",
-        "func": "const chatId = env.get(\"TELEGRAM_CHAT_ID\");\nconst now = Date.now();\nconst lastAlert = context.get(\"lastTelegramAlert\") || 0;\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\nlet alertText = \"\";\nconst raw = String(msg.payload).trim();\n\nif (raw === \"MOTION_DETECTED\") {\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} else if (typeof msg.payload === \"object\" && msg.payload.gas > 70) {\n    alertText = `🔥 CẢNH BÁO KHÍ GAS!\\nNồng độ vượt ngưỡng an toàn: ${msg.payload.gas}%.`;\n} else {\n    return null;\n}\n\n// Kiểm tra cooldown 30s\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(\"lastTelegramAlert\", now);\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
+        "func": "const now = Date.now();\nconst COOLDOWN_MS = 30 * 1000; // Chống spam 30 giây đúng theo Proposal\n\n// 1. Kiểm tra đã có tài khoản Telegram kích hoạt chưa\nconst targetChatId = flow.get(\"alertChatId\");\nif (!targetChatId) {\n    node.warn(\"Chưa có tài khoản Telegram nào kích hoạt nhận cảnh báo!\");\n    return null;\n}\n\nlet alertText = \"\";\nlet cooldownKey = \"\";\nconst raw = String(msg.payload ?? \"\").trim();\n\n// 2. Nhánh cảm biến chuyển động PIR\nif (raw === \"MOTION_DETECTED\") {\n    cooldownKey = \"lastPirAlert\";\n    alertText = `⚠️ CẢNH BÁO AN NINH!\\nPhát hiện chuyển động lúc ${new Date().toLocaleTimeString(\"vi-VN\")}.`;\n} \n// 3. Nhánh cảm biến khí Gas (adapt từ logic của Kiệt)\nelse if (typeof msg.payload?.gas === \"number\") {\n    const rawTh = global.get(\"gasThreshold\");\n    const th = Number(rawTh);\n    const threshold = (rawTh !== undefined && rawTh !== null && rawTh !== \"\" && Number.isFinite(th)) ? th : 70;\n    const gas = msg.payload.gas;\n\n    if (gas > threshold) {\n        cooldownKey = \"lastGasAlert\";\n        alertText = `🔥 CẢNH BÁO RÒ RỈ KHÍ GAS!\\nNồng độ hiện tại: ${gas}% (vượt ngưỡng an toàn ${threshold}%).`;\n    }\n}\n\nif (!alertText) {\n    return null;\n}\n\n// 4. Kiểm tra cooldown 30s riêng cho từng loại cảnh báo\nconst lastAlert = context.get(cooldownKey) || 0;\nif (now - lastAlert < COOLDOWN_MS) {\n    return null;\n}\ncontext.set(cooldownKey, now);\n\nmsg.payload = {\n    chatId: targetChatId,\n    type: \"message\",\n    content: alertText\n};\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1380,39 +1379,10 @@
         "finalize": "",
         "libs": [],
         "x": 1080,
-        "y": 940,
-        "wires": [
-            [
-                "d1160fee998d7965"
-            ]
-        ]
-    },
-    {
-        "id": "d81f5df636c83e65",
-        "type": "inject",
-        "z": "fb7c89d7f2eeb81a",
-        "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "MOTION_DETECTED",
-        "payloadType": "str",
-        "x": 1020,
         "y": 1020,
         "wires": [
             [
-                "59f2b94046716301"
+                "d1160fee998d7965"
             ]
         ]
     },
@@ -2159,6 +2129,82 @@
         "wires": [
             [
                 "720b2846fba2176b"
+            ]
+        ]
+    },
+    {
+        "id": "4ca0056e27521c32",
+        "type": "function",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "function 6",
+        "func": "const SECRET_CODE = \"/start NHOM05_2026\"; // Mã bí mật chỉ chủ nhà biết\nconst text = String(msg.payload.content || \"\").trim();\nconst chatId = msg.payload.chatId;\n\nconst isActivated = flow.get(\"isBotActivated\") || false;\nconst savedChatId = flow.get(\"alertChatId\");\n\n// 1. Trường hợp nhập đúng mã kích hoạt\nif (text === SECRET_CODE) {\n    flow.set(\"alertChatId\", chatId);\n    flow.set(\"isBotActivated\", true);\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Kích hoạt thành công! Hệ thống SmartHome sẽ gửi cảnh báo an ninh về tài khoản này.\\n\\n📌 Lệnh hỗ trợ:\\n• /email <gmail> : Đặt Gmail nhận dự báo thời tiết\\n• /email off : Hủy nhận Gmail dự báo\\n• /stop : Hủy toàn bộ liên kết (Telegram & Gmail)\"\n    };\n    return msg;\n}\n\n// 2. Trường hợp tài khoản này ĐÃ kích hoạt trước đó rồi\nif (isActivated && savedChatId === chatId) {\n    // Lệnh hủy toàn bộ liên kết (reset cả Telegram lẫn Gmail)\n    if (text === \"/stop\") {\n        flow.set(\"alertChatId\", null);\n        flow.set(\"isBotActivated\", false);\n        flow.set(\"weatherEmail\", null);\n\n        msg.payload = {\n            chatId: chatId,\n            type: \"message\",\n            content: \"🔕 Đã hủy toàn bộ liên kết (đã tắt cảnh báo Telegram và xóa Gmail nhận dự báo thời tiết).\"\n        };\n        return msg;\n    }\n\n    // Lệnh cấu hình Gmail nhận dự báo thời tiết\n    if (text.toLowerCase().startsWith(\"/email\")) {\n        const arg = text.slice(6).trim().toLowerCase();\n\n        if (!arg) {\n            const currentEmail = flow.get(\"weatherEmail\");\n            msg.payload = {\n                chatId: chatId,\n                type: \"message\",\n                content: currentEmail\n                    ? `📧 Gmail đang nhận dự báo thời tiết: ${currentEmail}\\n(Gõ /email <gmail_mới> để đổi hoặc /email off để tắt)`\n                    : \"ℹ️ Chưa cài đặt Gmail nhận dự báo thời tiết.\\nGõ: /email tenban@gmail.com\"\n            };\n            return msg;\n        }\n\n        if (arg === \"off\") {\n            flow.set(\"weatherEmail\", null);\n            msg.payload = {\n                chatId: chatId,\n                type: \"message\",\n                content: \"🔕 Đã tắt nhận bản tin dự báo thời tiết qua Gmail.\"\n            };\n            return msg;\n        }\n\n        const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n        if (!emailRegex.test(arg)) {\n            msg.payload = {\n                chatId: chatId,\n                type: \"message\",\n                content: \"⚠️ Địa chỉ email không hợp lệ! Vui lòng nhập đúng cú pháp:\\n/email tenban@gmail.com\"\n            };\n            return msg;\n        }\n\n        flow.set(\"weatherEmail\", arg);\n        msg.payload = {\n            chatId: chatId,\n            type: \"message\",\n            content: `✅ Đã kết nối thành công!\\nBản tin dự báo thời tiết hằng ngày sẽ được gửi về: ${arg}`\n        };\n        return msg;\n    }\n\n    // Nhắn tin bình thường sau khi đã kích hoạt\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"ℹ️ Tài khoản này đã được liên kết.\\n• Gõ /email <gmail> để cài Gmail nhận dự báo thời tiết\\n• Gõ /email off để tắt riêng Gmail\\n• Gõ /stop để hủy toàn bộ liên kết\"\n    };\n    return msg;\n}\n\n// 3. Người lạ chưa kích hoạt mà nhắn bừa\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: \"⛔ Sai mã kích hoạt. Vui lòng nhập: /start <MÃ_BÍ_MẬT>\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 940,
+        "wires": [
+            [
+                "ec4886e19ac37b67"
+            ]
+        ]
+    },
+    {
+        "id": "ec4886e19ac37b67",
+        "type": "telegram sender",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "confirm-lien-ket",
+        "bot": "ed910b7059df4660",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1320,
+        "y": 940,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "49a69e91b09d696b",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "nhom05/home/sensor/gas",
+        "topic": "nhom05/home/sensor/gas",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "013280399ccca086",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 810,
+        "y": 980,
+        "wires": [
+            [
+                "59f2b94046716301"
+            ]
+        ]
+    },
+    {
+        "id": "fc4d537deded9b42",
+        "type": "mqtt in",
+        "z": "fb7c89d7f2eeb81a",
+        "name": "",
+        "topic": "nhom05/home/sensor/pir/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "013280399ccca086",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 800,
+        "y": 1040,
+        "wires": [
+            [
+                "59f2b94046716301"
             ]
         ]
     },
