@@ -13,10 +13,10 @@ void cmdPIR(const String& payload){
     Serial.println("Da BAT che do an ninh");
 
     if (lastPirState == HIGH) {
-        mqttPublish(TOPIC_SENSOR_PIR_STATE, "MOTION_DETECTED", true);
+        mqttPublish(TOPIC_SENSOR_PIR_STATE, "MOTION_DETECTED");
         Serial.println("-> Trang thai ban dau: Co chuyen dong!");
     } else {
-        mqttPublish(TOPIC_SENSOR_PIR_STATE, "CLEAR", true);
+        mqttPublish(TOPIC_SENSOR_PIR_STATE, "CLEAR");
         Serial.println("-> Trang thai ban dau: Khong con chuyen dong!");
     }
     } 
@@ -34,10 +34,10 @@ void statePIR() {
     lastPirState = currentPirState;
 
     if (currentPirState == HIGH) {
-      mqttPublish(TOPIC_SENSOR_PIR_STATE, "MOTION_DETECTED", true);
+      mqttPublish(TOPIC_SENSOR_PIR_STATE, "MOTION_DETECTED");
       Serial.println("Co chuyen dong!");
     } else {
-      mqttPublish(TOPIC_SENSOR_PIR_STATE, "CLEAR", true);
+      mqttPublish(TOPIC_SENSOR_PIR_STATE, "CLEAR");
       Serial.println("Khong con chuyen dong!");
     }
   }
