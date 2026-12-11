@@ -12,13 +12,13 @@ void cmdPIR(const String& payload){
     lastPirState = digitalRead(PIN_PIR); 
     Serial.println("Da BAT che do an ninh");
 
-    if (lastPirState == HIGH) {
-        mqttPublish(TOPIC_SENSOR_PIR_STATE, "MOTION_DETECTED");
-        Serial.println("-> Trang thai ban dau: Co chuyen dong!");
-    } else {
-        mqttPublish(TOPIC_SENSOR_PIR_STATE, "CLEAR");
-        Serial.println("-> Trang thai ban dau: Khong con chuyen dong!");
-    }
+      if (lastPirState == HIGH) {
+          mqttPublish(TOPIC_SENSOR_PIR_STATE, "MOTION_DETECTED");
+          Serial.println("-> Trang thai ban dau: Co chuyen dong!");
+      } else {
+          mqttPublish(TOPIC_SENSOR_PIR_STATE, "CLEAR");
+          Serial.println("-> Trang thai ban dau: Khong con chuyen dong!");
+      }
     } 
     else if (payload == "OFF") {
     isSecurityArmed = false;
